@@ -1,0 +1,3 @@
+#!/bin/bash
+# Run commands in Docker with test environment
+docker compose exec -e RAILS_ENV=test web "$@"

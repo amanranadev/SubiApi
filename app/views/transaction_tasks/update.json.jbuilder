@@ -1,0 +1,13 @@
+json.id @transaction_task.id
+json.name @transaction_task.name
+json.description @transaction_task.description
+json.information @transaction_task.information
+json.dueDate @transaction_task.due_date
+json.completed @transaction_task.completed
+json.status @transaction_task.status
+json.priority @transaction_task.priority
+json.type @transaction_task.transaction_task_type
+json.transactionId @transaction_task.transaction_id
+json.taskId @transaction_task.task_id
+json.checklistTaskId @transaction_task.checklist_task_id
+json.address @transaction_task.parent_transaction.address

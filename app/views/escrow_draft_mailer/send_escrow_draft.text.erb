@@ -1,0 +1,37 @@
+Hello Team!
+
+We are Mutual on <%= @transaction.address %>! Can you please get escrow started? I have included all parties in this email to ensure clear communication throughout this transaction and below are the highlights.
+
+If there is anything you need, please do not hesitate to let me know. The mutual contract is attached for your records.
+
+KEY DETAILS
+<% if @purchase_price.present? %>Purchase Price | <%= @purchase_price %>
+<% end %><% if @financing_type.present? %>Financing Type | <%= @financing_type %>
+<% end %><% if @down_payment.present? %>Down Payment | <%= @down_payment %>
+<% end %><% if @credit_to_buyer.present? %>Credit to Buyer | <%= @credit_to_buyer %>
+<% end %><% if @mls_number.present? %>MLS Number | <%= @mls_number %>
+<% end %><% if @tax_parcel_id.present? %>Tax Parcel ID | <%= @tax_parcel_id %>
+<% end %><% if @escrow_order_number.present? %>Escrow Order # | <%= @escrow_order_number %>
+<% end %>
+IMPORTANT DATES
+<% if @mutual_acceptance_date.present? %>Mutual Acceptance - <%= @mutual_acceptance_date %>
+<% end %><% if @earnest_money_due_date.present? %>Earnest Money Due - <%= @earnest_money_due_date %>
+<% end %><% if @home_inspection_due_date.present? %>Home Inspection Due - <%= @home_inspection_due_date %>
+<% end %><% if @closing_date.present? %>Closing - <%= @closing_date %>
+<% end %>
+CONTACTS
+<% if @lender_info.present? %>Lender: <%= @lender_info %>
+<% end %><% if @escrow_agent_info.present? %>Escrow Agent: <%= @escrow_agent_info %>
+<% end %><% if @buyers_info.present? %>Buyer(s): <%= @buyers_info %>
+<% end %><% if @sellers_info.present? %>Seller(s): <%= @sellers_info %>
+<% end %><% if @buyers_agent_info.present? %>Buyer's Agent: <%= @buyers_agent_info %>
+<% end %><% if @listing_agent_info.present? %>Listing Agent: <%= @listing_agent_info %>
+<% end %><% if @tc_info.present? %>TC: <%= @tc_info %>
+<% end %>
+
+KINDLY CONFIRM RECEIPT
+
+Thank you so much. I look forward to working with everyone. Have a fantastic day.
+
+---
+Sent via Subi by <%= @user.email %>

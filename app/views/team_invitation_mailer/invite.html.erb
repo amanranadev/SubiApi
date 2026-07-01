@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 2px solid #f0f0f0;
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #4F46E5;
+    }
+    .content {
+      padding: 40px 20px;
+    }
+    .greeting {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+    .message {
+      font-size: 16px;
+      margin-bottom: 30px;
+      color: #555;
+    }
+    .button-container {
+      text-align: center;
+      margin: 40px 0;
+    }
+    .welcome-button {
+      display: inline-block;
+      padding: 14px 32px;
+      background-color: #4F46E5;
+      color: #ffffff !important;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 16px;
+      border: none;
+    }
+    .welcome-button:hover {
+      color: #ffffff !important;
+    }
+    .features-info {
+      background-color: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 30px 0;
+    }
+    .features-title {
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: #374151;
+    }
+    .features-list {
+      margin: 0;
+      padding-left: 20px;
+      color: #6b7280;
+    }
+    .features-list li {
+      margin-bottom: 8px;
+    }
+    .footer {
+      text-align: center;
+      padding: 30px 0;
+      font-size: 14px;
+      color: #9ca3af;
+      border-top: 1px solid #f0f0f0;
+    }
+    .support-info {
+      background-color: #eff6ff;
+      border: 1px solid #dbeafe;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 30px 0;
+    }
+    .support-title {
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #1e40af;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">SUBI</div>
+    </div>
+
+    <div class="content">
+      <p class="greeting">You're invited to join <%= @team.name %> on SUBI!</p>
+
+      <p class="message">
+        Great news! You've been invited to join the <strong><%= @team.name %></strong> team as a <strong><%= @team_invitation.role %></strong>. Join your colleagues and start collaborating on real estate transactions more efficiently.
+      </p>
+
+      <div class="button-container">
+        <%= link_to 'Accept Team Invitation', @url, class: 'welcome-button' %>
+      </div>
+
+      <div class="features-info">
+        <div class="features-title">What you'll get access to:</div>
+        <ul class="features-list">
+          <li>Collaborate with your team on real estate transactions</li>
+          <li>Share and access important documents securely</li>
+          <li>Track deadlines and milestones together</li>
+          <li>Access team-specific transaction data</li>
+        </ul>
+      </div>
+
+      <div class="support-info">
+        <div class="support-title">Questions about this invitation?</div>
+        <p style="margin: 0; color: #1e40af;">
+          If you have any questions about joining <%= @team.name %> or need help getting started, contact our support team at <a href="mailto:hello@oksubi.com" style="color: #4F46E5;">hello@oksubi.com</a>.
+        </p>
+      </div>
+
+      <p class="message">
+        This invitation will expire in 7 days. If you didn't expect this invitation, you can safely ignore this email.
+      </p>
+    </div>
+
+    <div class="footer">
+      <p>This is an automated message from SUBI. Please do not reply to this email.</p>
+      <p>&copy; <%= Date.current.year %> SUBI. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>

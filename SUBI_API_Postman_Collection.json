@@ -1,0 +1,2699 @@
+{
+  "info": {
+    "name": "SUBI API",
+    "description": "API for real estate transaction management with task tracking and AI-powered document analysis.\n\n## Getting Started\n\n1. Set up environment variables:\n   - `{{base_url}}` - API base URL (e.g., http://localhost:4000)\n   - `{{auth_token}}` - JWT token (obtained from login/signup)\n\n2. Authentication:\n   - Most endpoints require Bearer token authentication\n   - Login or signup first to get a JWT token\n   - Token is automatically saved to collection variables\n\n3. File uploads use multipart/form-data\n\n4. WebSocket endpoint: ws://localhost:4000/cable",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "v1"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{auth_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:4000",
+      "type": "string"
+    },
+    {
+      "key": "auth_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "user_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "team_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "transaction_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "client_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "task_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "invitation_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "ical_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "chat_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "checkout_session_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "checkout_url",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "billing_portal_url",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "trigger_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "contact_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "preference_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"auth_token\", jsonData.token);",
+                  "    pm.collectionVariables.set(\"user_id\", jsonData.user.id);",
+                  "    console.log(\"Token saved: \" + jsonData.token.substring(0, 20) + \"...\");",
+                  "    console.log(\"User ID saved: \" + jsonData.user.id);",
+                  "}",
+                  "",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has token\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"token\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            },
+            "description": "Authenticate a user and return a JWT token"
+          }
+        },
+        {
+          "name": "Signup",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"auth_token\", jsonData.token);",
+                  "    pm.collectionVariables.set(\"user_id\", jsonData.user.id);",
+                  "    console.log(\"Token saved: \" + jsonData.token.substring(0, 20) + \"...\");",
+                  "    console.log(\"User ID saved: \" + jsonData.user.id);",
+                  "}",
+                  "",
+                  "pm.test(\"Status code is 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newuser@example.com\",\n  \"password\": \"password123\",\n  \"name\": \"John\",\n  \"lastName\": \"Doe\",\n  \"nickname\": \"johndoe\",\n  \"picture\": \"https://example.com/avatar.jpg\",\n  \"invitation_id\": \"optional_invitation_id\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/signup",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "signup"]
+            },
+            "description": "Create a new user account and return a JWT token"
+          }
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/profile",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "profile"]
+            },
+            "description": "Get the authenticated user's profile information"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{auth_token}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/logout",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "logout"]
+            },
+            "description": "Logout a user by adding their token to the denylist"
+          }
+        },
+        {
+          "name": "Get OAuth Providers",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/oauth_providers",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "oauth_providers"]
+            },
+            "description": "Get list of available OAuth providers"
+          }
+        },
+        {
+          "name": "Get iCal URL",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/ical_url",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "ical_url"]
+            },
+            "description": "Get the authenticated user's iCal feed URL"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Password Reset",
+      "item": [
+        {
+          "name": "Request Password Reset",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/password",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "password"]
+            },
+            "description": "Send password reset instructions to user email"
+          }
+        },
+        {
+          "name": "Validate Reset Token",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/password/validate?token=reset_token_here",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "password", "validate"],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "reset_token_here",
+                  "description": "Password reset token from email"
+                }
+              ]
+            },
+            "description": "Validate if a password reset token is valid"
+          }
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"reset_token_from_email\",\n  \"password\": \"newpassword123\",\n  \"password_confirmation\": \"newpassword123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/password",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "password"]
+            },
+            "description": "Reset user password with token"
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_password\": \"current_password123\",\n  \"new_password\": \"new_password123\",\n  \"new_password_confirmation\": \"new_password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/change-password",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "change-password"]
+            },
+            "description": "Change user password with current password validation"
+          }
+        },
+        {
+          "name": "Check Password Strength",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/password-strength?password=StrongPassword123!",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "password-strength"],
+              "query": [
+                {
+                  "key": "password",
+                  "value": "StrongPassword123!",
+                  "description": "Password to check strength"
+                }
+              ]
+            },
+            "description": "Check password strength without changing it"
+          }
+        }
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "List Users (Admin Only)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": ["{{base_url}}"],
+              "path": ["users"]
+            },
+            "description": "Get all users (admin only)"
+          }
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newuser@example.com\",\n  \"password\": \"password123\",\n  \"name\": \"John\",\n  \"last_name\": \"Doe\",\n  \"nickname\": \"johndoe\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": ["{{base_url}}"],
+              "path": ["users"]
+            },
+            "description": "Create a new user"
+          }
+        },
+        {
+          "name": "Get User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}"]
+            },
+            "description": "Get a specific user"
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user\": {\n    \"name\": \"Updated Name\",\n    \"last_name\": \"Updated Last Name\",\n    \"nickname\": \"updatednick\",\n    \"onboarding_completed\": true\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}"]
+            },
+            "description": "Update an existing user"
+          }
+        },
+        {
+          "name": "Delete User (Admin Only)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}"]
+            },
+            "description": "Delete a user (admin only)"
+          }
+        },
+        {
+          "name": "Update Onboarding Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"onboardingCompleted\": true,\n  \"startedOnboarding\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/onboarding",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}", "onboarding"]
+            },
+            "description": "Update user onboarding status"
+          }
+        },
+        {
+          "name": "Get User iCal URL",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/ical_url",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}", "ical_url"]
+            },
+            "description": "Get user's iCal feed URL"
+          }
+        },
+        {
+          "name": "Regenerate iCal Token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/regenerate_ical_token",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}", "regenerate_ical_token"]
+            },
+            "description": "Regenerate user's iCal token"
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Emails",
+      "item": [
+        {
+          "name": "List User Emails",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/emails",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}", "emails"]
+            },
+            "description": "Get all email addresses for a user"
+          }
+        },
+        {
+          "name": "Add Email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"secondary@example.com\",\n  \"verified\": false\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/emails",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}", "emails"]
+            },
+            "description": "Add a new email address for a user"
+          }
+        },
+        {
+          "name": "Promote Email to Primary",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/emails/:email_id/promote",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}", "emails", ":email_id", "promote"],
+              "variable": [
+                {
+                  "key": "email_id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Promote a secondary email address to be the primary email"
+          }
+        },
+        {
+          "name": "Get Email Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/user-emails/:email_id",
+              "host": ["{{base_url}}"],
+              "path": ["user-emails", ":email_id"],
+              "variable": [
+                {
+                  "key": "email_id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Get details of a specific email address"
+          }
+        },
+        {
+          "name": "Delete Email",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/user_emails/:email_id",
+              "host": ["{{base_url}}"],
+              "path": ["user_emails", ":email_id"],
+              "variable": [
+                {
+                  "key": "email_id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Delete an email address"
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Phone Numbers",
+      "item": [
+        {
+          "name": "List User Phone Numbers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/phone_numbers",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}", "phone_numbers"]
+            },
+            "description": "Get all phone numbers for a user"
+          }
+        },
+        {
+          "name": "Add Phone Number",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone_number\": \"+1234567890\",\n  \"phone_type\": \"mobile\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/phone_numbers",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}", "phone_numbers"]
+            },
+            "description": "Add a new phone number for a user"
+          }
+        },
+        {
+          "name": "Get Phone Number Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/user-phone-numbers/:phone_id",
+              "host": ["{{base_url}}"],
+              "path": ["user-phone-numbers", ":phone_id"],
+              "variable": [
+                {
+                  "key": "phone_id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Get details of a specific phone number"
+          }
+        },
+        {
+          "name": "Delete Phone Number",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/user_phone_numbers/:phone_id",
+              "host": ["{{base_url}}"],
+              "path": ["user_phone_numbers", ":phone_id"],
+              "variable": [
+                {
+                  "key": "phone_id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Delete a phone number"
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Notification Preferences",
+      "item": [
+        {
+          "name": "List Notification Preferences",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/user_notification_preferences",
+              "host": ["{{base_url}}"],
+              "path": ["user_notification_preferences"]
+            },
+            "description": "Get all notification preferences for the authenticated user"
+          }
+        },
+        {
+          "name": "Get Single Preference",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/user_notification_preferences/{{preference_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["user_notification_preferences", "{{preference_id}}"]
+            },
+            "description": "Get a specific notification preference"
+          }
+        },
+        {
+          "name": "Create Notification Preference",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"preference_id\", jsonData.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_notification_preference\": {\n    \"notification_type\": \"transaction_status_updates\",\n    \"title\": \"Transaction Status Updates\",\n    \"description\": \"Transaction progress, key milestones, and status changes.\",\n    \"email_enabled\": true,\n    \"sms_enabled\": true,\n    \"in_app_enabled\": true,\n    \"push_enabled\": false,\n    \"frequency\": \"realTime\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/user_notification_preferences",
+              "host": ["{{base_url}}"],
+              "path": ["user_notification_preferences"]
+            },
+            "description": "Create a new notification preference"
+          }
+        },
+        {
+          "name": "Update Notification Preference",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_notification_preference\": {\n    \"email_enabled\": false,\n    \"sms_enabled\": true,\n    \"in_app_enabled\": true,\n    \"push_enabled\": false,\n    \"frequency\": \"dailyDigest\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/user_notification_preferences/{{preference_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["user_notification_preferences", "{{preference_id}}"]
+            },
+            "description": "Update an existing notification preference"
+          }
+        },
+        {
+          "name": "Delete Notification Preference",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/user_notification_preferences/{{preference_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["user_notification_preferences", "{{preference_id}}"]
+            },
+            "description": "Delete a notification preference"
+          }
+        },
+        {
+          "name": "Initialize Default Preferences",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{base_url}}/user_notification_preferences/initialize_defaults",
+              "host": ["{{base_url}}"],
+              "path": ["user_notification_preferences", "initialize_defaults"]
+            },
+            "description": "Create default notification preferences for the user if they don't already exist"
+          }
+        },
+        {
+          "name": "Bulk Update Preferences",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"preferences\": [\n    {\n      \"notification_type\": \"transaction_status_updates\",\n      \"email_enabled\": true,\n      \"sms_enabled\": false,\n      \"in_app_enabled\": true,\n      \"push_enabled\": false,\n      \"frequency\": \"dailyDigest\"\n    },\n    {\n      \"notification_type\": \"task_deadline_reminders\",\n      \"email_enabled\": true,\n      \"sms_enabled\": true,\n      \"in_app_enabled\": true,\n      \"push_enabled\": false,\n      \"frequency\": \"realTime\"\n    },\n    {\n      \"notification_type\": \"performance_insights\",\n      \"email_enabled\": true,\n      \"sms_enabled\": false,\n      \"in_app_enabled\": true,\n      \"push_enabled\": false,\n      \"frequency\": \"weeklyDigest\"\n    },\n    {\n      \"notification_type\": \"account_notifications\",\n      \"email_enabled\": true,\n      \"sms_enabled\": false,\n      \"in_app_enabled\": true,\n      \"push_enabled\": false,\n      \"frequency\": \"realTime\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/user_notification_preferences/bulk_update",
+              "host": ["{{base_url}}"],
+              "path": ["user_notification_preferences", "bulk_update"]
+            },
+            "description": "Update multiple notification preferences at once"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Teams",
+      "item": [
+        {
+          "name": "List Teams",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/teams",
+              "host": ["{{base_url}}"],
+              "path": ["teams"]
+            },
+            "description": "Get all teams for the authenticated user"
+          }
+        },
+        {
+          "name": "Get Team",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/teams/{{team_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["teams", "{{team_id}}"]
+            },
+            "description": "Get a specific team"
+          }
+        },
+        {
+          "name": "Update Team",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Team Name\",\n  \"description\": \"Updated team description\",\n  \"contactEmail\": \"team@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/teams/{{team_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["teams", "{{team_id}}"]
+            },
+            "description": "Update a team's information"
+          }
+        },
+        {
+          "name": "Update Member Role",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"manager\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/teams/{{team_id}}/members/:user_id/role",
+              "host": ["{{base_url}}"],
+              "path": ["teams", "{{team_id}}", "members", ":user_id", "role"],
+              "variable": [
+                {
+                  "key": "user_id",
+                  "value": "",
+                  "description": "User ID of the member to update"
+                }
+              ]
+            },
+            "description": "Update a team member's role (owner, manager, contributor)"
+          }
+        },
+        {
+          "name": "Remove Team Member",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/teams/{{team_id}}/members/:user_id",
+              "host": ["{{base_url}}"],
+              "path": ["teams", "{{team_id}}", "members", ":user_id"],
+              "variable": [
+                {
+                  "key": "user_id",
+                  "value": "",
+                  "description": "User ID of the member to remove"
+                }
+              ]
+            },
+            "description": "Remove a member from the team"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Team Invitations",
+      "item": [
+        {
+          "name": "List Invitations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/team_invitations",
+              "host": ["{{base_url}}"],
+              "path": ["team_invitations"]
+            },
+            "description": "Get all team invitations for teams where user is owner/manager"
+          }
+        },
+        {
+          "name": "Create Invitation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"invitation_token\", jsonData.token);",
+                  "    console.log(\"Invitation token saved: \" + jsonData.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"team_id\": \"{{team_id}}\",\n  \"email\": \"invitee@example.com\",\n  \"role\": \"contributor\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/team_invitations",
+              "host": ["{{base_url}}"],
+              "path": ["team_invitations"]
+            },
+            "description": "Invite a user to join a team"
+          }
+        },
+        {
+          "name": "Get Invitation by Token",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/team_invitations/{{invitation_token}}",
+              "host": ["{{base_url}}"],
+              "path": ["team_invitations", "{{invitation_token}}"]
+            },
+            "description": "Get invitation details by token (no auth required)"
+          }
+        },
+        {
+          "name": "Accept Invitation",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/team_invitations/{{invitation_token}}/accept",
+              "host": ["{{base_url}}"],
+              "path": ["team_invitations", "{{invitation_token}}", "accept"]
+            },
+            "description": "Accept a team invitation"
+          }
+        },
+        {
+          "name": "Reject Invitation",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/team_invitations/{{invitation_token}}/reject",
+              "host": ["{{base_url}}"],
+              "path": ["team_invitations", "{{invitation_token}}", "reject"]
+            },
+            "description": "Reject a team invitation"
+          }
+        },
+        {
+          "name": "Resend Invitation",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/team_invitations/:invitation_id/resend",
+              "host": ["{{base_url}}"],
+              "path": ["team_invitations", ":invitation_id", "resend"],
+              "variable": [
+                {
+                  "key": "invitation_id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Resend a team invitation email"
+          }
+        },
+        {
+          "name": "Update Invitation",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"manager\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/team_invitations/:invitation_id",
+              "host": ["{{base_url}}"],
+              "path": ["team_invitations", ":invitation_id"],
+              "variable": [
+                {
+                  "key": "invitation_id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Update a pending invitation (e.g., change role)"
+          }
+        },
+        {
+          "name": "Cancel Invitation",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/team_invitations/:invitation_id/cancel",
+              "host": ["{{base_url}}"],
+              "path": ["team_invitations", ":invitation_id", "cancel"],
+              "variable": [
+                {
+                  "key": "invitation_id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Cancel a pending team invitation"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clients",
+      "item": [
+        {
+          "name": "List Clients",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/clients",
+              "host": ["{{base_url}}"],
+              "path": ["clients"]
+            },
+            "description": "Get all clients for the authenticated user"
+          }
+        },
+        {
+          "name": "Create Client",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"client_id\", jsonData.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"address\": \"123 Main St\",\n  \"city\": \"New York\",\n  \"state\": \"NY\",\n  \"zip_code\": \"10001\",\n  \"email\": \"john@example.com\",\n  \"phone\": \"123-456-7890\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/clients",
+              "host": ["{{base_url}}"],
+              "path": ["clients"]
+            },
+            "description": "Create a new client"
+          }
+        },
+        {
+          "name": "Get Client",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/clients/{{client_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["clients", "{{client_id}}"]
+            },
+            "description": "Get a specific client"
+          }
+        },
+        {
+          "name": "Update Client",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Doe\",\n  \"address\": \"456 Oak Ave\",\n  \"city\": \"Los Angeles\",\n  \"state\": \"CA\",\n  \"zip_code\": \"90001\",\n  \"email\": \"jane@example.com\",\n  \"phone\": \"987-654-3210\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/clients/{{client_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["clients", "{{client_id}}"]
+            },
+            "description": "Update an existing client"
+          }
+        },
+        {
+          "name": "Delete Client",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/clients/{{client_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["clients", "{{client_id}}"]
+            },
+            "description": "Delete a client"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transactions",
+      "item": [
+        {
+          "name": "List Transactions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/transactions",
+              "host": ["{{base_url}}"],
+              "path": ["transactions"]
+            },
+            "description": "Get all transactions for the authenticated user"
+          }
+        },
+        {
+          "name": "Create Transaction",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"transaction_id\", jsonData.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 500000.0,\n  \"description\": \"123 Main St Purchase\",\n  \"date\": \"2024-01-01\",\n  \"address\": \"123 Main St, Test City, TS 12345\",\n  \"transaction_category\": \"PSA\",\n  \"psa_type\": \"RESIDENTIAL\",\n  \"team_id\": \"{{team_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/transactions",
+              "host": ["{{base_url}}"],
+              "path": ["transactions"]
+            },
+            "description": "Create a new transaction (PSA or LISTING)"
+          }
+        },
+        {
+          "name": "Get Transaction",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/transactions/{{transaction_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["transactions", "{{transaction_id}}"]
+            },
+            "description": "Get a specific transaction with its uploads"
+          }
+        },
+        {
+          "name": "Update Transaction",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 550000.0,\n  \"description\": \"Updated transaction description\",\n  \"date\": \"2024-02-01\",\n  \"address\": \"456 Oak Ave, New City, NC 54321\",\n  \"transaction_category\": \"LISTING\",\n  \"psa_type\": \"COMMERCIAL\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/transactions/{{transaction_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["transactions", "{{transaction_id}}"]
+            },
+            "description": "Update an existing transaction"
+          }
+        },
+        {
+          "name": "Get Inactive Listings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/transactions/inactive-listings",
+              "host": ["{{base_url}}"],
+              "path": ["transactions", "inactive-listings"]
+            },
+            "description": "Get all inactive listing transactions"
+          }
+        },
+        {
+          "name": "Filter Transactions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/transactions/filter?category=PSA&status=active",
+              "host": ["{{base_url}}"],
+              "path": ["transactions", "filter"],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "PSA",
+                  "description": "Transaction category (PSA or LISTING)"
+                },
+                {
+                  "key": "status",
+                  "value": "active",
+                  "description": "Transaction status"
+                }
+              ]
+            },
+            "description": "Filter transactions by various criteria"
+          }
+        },
+        {
+          "name": "Get User Transactions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/transactions/user/{{user_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["transactions", "user", "{{user_id}}"]
+            },
+            "description": "Get all transactions for a specific user"
+          }
+        },
+        {
+          "name": "Get User Due Dates",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/transactions/user/{{user_id}}/form-transactions-due-dates",
+              "host": ["{{base_url}}"],
+              "path": ["transactions", "user", "{{user_id}}", "form-transactions-due-dates"]
+            },
+            "description": "Get form transaction due dates by user"
+          }
+        },
+        {
+          "name": "Get User Urgent Tasks",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/transactions/user/{{user_id}}/tasks-urgent",
+              "host": ["{{base_url}}"],
+              "path": ["transactions", "user", "{{user_id}}", "tasks-urgent"]
+            },
+            "description": "Get urgent tasks for a user"
+          }
+        },
+        {
+          "name": "Get Transaction Tasks",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/transactions/{{transaction_id}}/tasks",
+              "host": ["{{base_url}}"],
+              "path": ["transactions", "{{transaction_id}}", "tasks"]
+            },
+            "description": "Get all tasks for a specific transaction"
+          }
+        },
+        {
+          "name": "Update Transaction Task",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"completed\": true,\n  \"status\": \"COMPLETED\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/transactions/{{transaction_id}}/tasks/{{task_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["transactions", "{{transaction_id}}", "tasks", "{{task_id}}"]
+            },
+            "description": "Update a task within a transaction"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transaction Tasks",
+      "item": [
+        {
+          "name": "List Tasks",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/transaction_tasks",
+              "host": ["{{base_url}}"],
+              "path": ["transaction_tasks"]
+            },
+            "description": "Get all transaction tasks for the authenticated user"
+          }
+        },
+        {
+          "name": "Create Task",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"task_id\", jsonData.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"due_date\": \"2024-12-31T23:59:59Z\",\n  \"transaction_id\": \"{{transaction_id}}\",\n  \"name\": \"Review Contract\",\n  \"description\": \"Review purchase agreement terms\",\n  \"information\": \"Check closing date and financing terms\",\n  \"transaction_task_type\": \"TASK\",\n  \"status\": \"ON_TRACK\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/transaction_tasks",
+              "host": ["{{base_url}}"],
+              "path": ["transaction_tasks"]
+            },
+            "description": "Create a new transaction task"
+          }
+        },
+        {
+          "name": "Get Task",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/transaction_tasks/{{task_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["transaction_tasks", "{{task_id}}"]
+            },
+            "description": "Get a specific transaction task"
+          }
+        },
+        {
+          "name": "Update Task",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"due_date\": \"2024-12-15T23:59:59Z\",\n  \"name\": \"Updated Task Name\",\n  \"description\": \"Updated description\",\n  \"information\": \"Updated information\",\n  \"status\": \"COMING_UP\",\n  \"completed\": false\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/transaction_tasks/{{task_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["transaction_tasks", "{{task_id}}"]
+            },
+            "description": "Update a transaction task"
+          }
+        },
+        {
+          "name": "Complete Task",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/transaction_tasks/{{task_id}}/complete",
+              "host": ["{{base_url}}"],
+              "path": ["transaction_tasks", "{{task_id}}", "complete"]
+            },
+            "description": "Mark a transaction task as completed"
+          }
+        },
+        {
+          "name": "Delete Task",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/transaction_tasks/{{task_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["transaction_tasks", "{{task_id}}"]
+            },
+            "description": "Delete a transaction task"
+          }
+        }
+      ]
+    },
+    {
+      "name": "File Management",
+      "item": [
+        {
+          "name": "Upload File",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const jsonData = pm.response.json();",
+                  "    if (jsonData.file && jsonData.file.filename) {",
+                  "        pm.collectionVariables.set(\"uploaded_filename\", jsonData.file.filename);",
+                  "    }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "",
+                  "description": "Select a file to upload"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/file/upload",
+              "host": ["{{base_url}}"],
+              "path": ["file", "upload"]
+            },
+            "description": "Upload a file for document processing"
+          }
+        },
+        {
+          "name": "Download File",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/files/:filename",
+              "host": ["{{base_url}}"],
+              "path": ["files", ":filename"],
+              "variable": [
+                {
+                  "key": "filename",
+                  "value": "{{uploaded_filename}}",
+                  "description": "Filename to retrieve"
+                }
+              ]
+            },
+            "description": "Retrieve a previously uploaded file"
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI Document Analysis",
+      "item": [
+        {
+          "name": "Start Analysis",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200 || pm.response.code === 202) {",
+                  "    const jsonData = pm.response.json();",
+                  "    if (jsonData.job_id) {",
+                  "        pm.collectionVariables.set(\"analysis_job_id\", jsonData.job_id);",
+                  "    }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/user_uploads/:user_upload_id/transaction_analysis",
+              "host": ["{{base_url}}"],
+              "path": ["user_uploads", ":user_upload_id", "transaction_analysis"],
+              "variable": [
+                {
+                  "key": "user_upload_id",
+                  "value": "",
+                  "description": "ID of the uploaded document"
+                }
+              ]
+            },
+            "description": "Start AI analysis of uploaded document using Google Gemini"
+          }
+        },
+        {
+          "name": "Get Analysis Results",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/user_uploads/:user_upload_id/transaction_analysis",
+              "host": ["{{base_url}}"],
+              "path": ["user_uploads", ":user_upload_id", "transaction_analysis"],
+              "variable": [
+                {
+                  "key": "user_upload_id",
+                  "value": "",
+                  "description": "ID of the uploaded document"
+                }
+              ]
+            },
+            "description": "Get AI analysis results for an uploaded document"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Connected Accounts",
+      "item": [
+        {
+          "name": "List Connected Accounts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/connected_accounts",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}", "connected_accounts"]
+            },
+            "description": "Get all connected accounts for a user"
+          }
+        },
+        {
+          "name": "Get Connected Account",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/connected_accounts/:account_id",
+              "host": ["{{base_url}}"],
+              "path": ["connected_accounts", ":account_id"],
+              "variable": [
+                {
+                  "key": "account_id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Get details of a specific connected account"
+          }
+        },
+        {
+          "name": "Disconnect Account",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/connected_accounts/:account_id",
+              "host": ["{{base_url}}"],
+              "path": ["connected_accounts", ":account_id"],
+              "variable": [
+                {
+                  "key": "account_id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Disconnect/remove a connected account"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Google Calendar",
+      "item": [
+        {
+          "name": "List Google Calendars",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/google_calendars",
+              "host": ["{{base_url}}"],
+              "path": ["google_calendars"]
+            },
+            "description": "Get all Google calendars for the authenticated user"
+          }
+        },
+        {
+          "name": "Create Google Calendar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"SUBI Tasks Calendar\",\n  \"description\": \"Calendar for real estate transaction tasks\",\n  \"account_id\": \"connected_account_id\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/google_calendars",
+              "host": ["{{base_url}}"],
+              "path": ["google_calendars"]
+            },
+            "description": "Create a new Google calendar"
+          }
+        },
+        {
+          "name": "Select Google Calendar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"account_id\": \"connected_account_id\",\n  \"calendar_id\": \"primary\",\n  \"calendar_name\": \"Primary Calendar\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/google_calendars/select",
+              "host": ["{{base_url}}"],
+              "path": ["google_calendars", "select"]
+            },
+            "description": "Select a Google calendar for syncing tasks"
+          }
+        },
+        {
+          "name": "Check Google Access",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/google_calendars/check_access",
+              "host": ["{{base_url}}"],
+              "path": ["google_calendars", "check_access"]
+            },
+            "description": "Check if the user has valid Google Calendar access"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Microsoft Calendar",
+      "item": [
+        {
+          "name": "List Microsoft Calendars",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/microsoft_calendars",
+              "host": ["{{base_url}}"],
+              "path": ["microsoft_calendars"]
+            },
+            "description": "Get all Microsoft calendars for the authenticated user"
+          }
+        },
+        {
+          "name": "Create Microsoft Calendar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"SUBI Tasks Calendar\",\n  \"account_id\": \"connected_account_id\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/microsoft_calendars",
+              "host": ["{{base_url}}"],
+              "path": ["microsoft_calendars"]
+            },
+            "description": "Create a new Microsoft calendar"
+          }
+        },
+        {
+          "name": "Select Microsoft Calendar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"account_id\": \"connected_account_id\",\n  \"calendar_id\": \"calendar_id\",\n  \"calendar_name\": \"Calendar Name\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/microsoft_calendars/select",
+              "host": ["{{base_url}}"],
+              "path": ["microsoft_calendars", "select"]
+            },
+            "description": "Select a Microsoft calendar for syncing tasks"
+          }
+        },
+        {
+          "name": "Check Microsoft Access",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/microsoft_calendars/check_access",
+              "host": ["{{base_url}}"],
+              "path": ["microsoft_calendars", "check_access"]
+            },
+            "description": "Check if the user has valid Microsoft Calendar access"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Apple Calendar",
+      "item": [
+        {
+          "name": "List Apple Calendars",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/apple_calendars",
+              "host": ["{{base_url}}"],
+              "path": ["apple_calendars"]
+            },
+            "description": "Get all Apple calendars for the authenticated user"
+          }
+        },
+        {
+          "name": "Connect Apple Calendar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@icloud.com\",\n  \"password\": \"app-specific-password\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/apple_calendars/connect",
+              "host": ["{{base_url}}"],
+              "path": ["apple_calendars", "connect"]
+            },
+            "description": "Connect to Apple Calendar using app-specific password"
+          }
+        },
+        {
+          "name": "Create Apple Calendar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"SUBI Tasks Calendar\",\n  \"account_id\": \"connected_account_id\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/apple_calendars",
+              "host": ["{{base_url}}"],
+              "path": ["apple_calendars"]
+            },
+            "description": "Create a new Apple calendar"
+          }
+        },
+        {
+          "name": "Select Apple Calendar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"account_id\": \"connected_account_id\",\n  \"calendar_id\": \"calendar_id\",\n  \"calendar_name\": \"Calendar Name\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/apple_calendars/select",
+              "host": ["{{base_url}}"],
+              "path": ["apple_calendars", "select"]
+            },
+            "description": "Select an Apple calendar for syncing tasks"
+          }
+        },
+        {
+          "name": "Check Apple Access",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/apple_calendars/check_access",
+              "host": ["{{base_url}}"],
+              "path": ["apple_calendars", "check_access"]
+            },
+            "description": "Check if the user has valid Apple Calendar access"
+          }
+        }
+      ]
+    },
+    {
+      "name": "iCal Feed",
+      "item": [
+        {
+          "name": "Get iCal Feed",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/ical/{{ical_token}}/tasks.ics",
+              "host": ["{{base_url}}"],
+              "path": ["ical", "{{ical_token}}", "tasks.ics"]
+            },
+            "description": "Get iCal feed with user tasks (no authentication required, uses token)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Chats",
+      "item": [
+        {
+          "name": "List User Chats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/user_chats",
+              "host": ["{{base_url}}"],
+              "path": ["user_chats"]
+            },
+            "description": "Get all active user chats for the authenticated user"
+          }
+        },
+        {
+          "name": "Create User Chat",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"chat_id\", jsonData.id);",
+                  "    console.log(\"Chat ID saved: \" + jsonData.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_chat\": {\n    \"title\": \"New Chat Session\",\n    \"status\": \"active\"\n  },\n  \"initial_message\": \"Hello, I need help with my real estate transaction.\""
+            },
+            "url": {
+              "raw": "{{base_url}}/user_chats",
+              "host": ["{{base_url}}"],
+              "path": ["user_chats"]
+            },
+            "description": "Create a new user chat with optional initial message"
+          }
+        },
+        {
+          "name": "Get User Chat",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/user_chats/{{chat_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["user_chats", "{{chat_id}}"]
+            },
+            "description": "Get a specific user chat with its messages"
+          }
+        },
+        {
+          "name": "Update User Chat",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_chat\": {\n    \"title\": \"Updated Chat Title\",\n    \"status\": \"active\"\n  },\n  \"new_message\": \"This is a new message in the chat.\""
+            },
+            "url": {
+              "raw": "{{base_url}}/user_chats/{{chat_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["user_chats", "{{chat_id}}"]
+            },
+            "description": "Update a user chat and optionally add a new message"
+          }
+        },
+        {
+          "name": "Delete User Chat",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/user_chats/{{chat_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["user_chats", "{{chat_id}}"]
+            },
+            "description": "Soft delete a user chat (marks as inactive)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stripe Subscriptions",
+      "item": [
+        {
+          "name": "List Subscription Plans",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/subscriptions",
+              "host": ["{{base_url}}"],
+              "path": ["subscriptions"]
+            },
+            "description": "Get all available subscription plans and current user's plan"
+          }
+        },
+        {
+          "name": "Get Current Subscription",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/subscriptions/current",
+              "host": ["{{base_url}}"],
+              "path": ["subscriptions", "current"]
+            },
+            "description": "Get the authenticated user's current subscription plan"
+          }
+        },
+        {
+          "name": "Create Checkout Session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"checkout_session_id\", jsonData.session_id);",
+                  "    pm.collectionVariables.set(\"checkout_url\", jsonData.url);",
+                  "    console.log(\"Checkout session created: \" + jsonData.session_id);",
+                  "    console.log(\"Checkout URL: \" + jsonData.url);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plan_name\": \"premium_monthly\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/subscriptions/create_checkout_session",
+              "host": ["{{base_url}}"],
+              "path": ["subscriptions", "create_checkout_session"]
+            },
+            "description": "Create a Stripe checkout session for subscription (plan_name: premium_monthly, premium_yearly)"
+          }
+        },
+        {
+          "name": "Cancel Subscription",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{base_url}}/subscriptions/cancel",
+              "host": ["{{base_url}}"],
+              "path": ["subscriptions", "cancel"]
+            },
+            "description": "Cancel the current user's subscription"
+          }
+        },
+        {
+          "name": "Get Billing Portal URL",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"billing_portal_url\", jsonData.url);",
+                  "    console.log(\"Billing portal URL: \" + jsonData.url);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/subscriptions/billing_portal",
+              "host": ["{{base_url}}"],
+              "path": ["subscriptions", "billing_portal"]
+            },
+            "description": "Get Stripe billing portal URL for managing subscription"
+          }
+        },
+        {
+          "name": "Checkout Success",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/subscriptions/success",
+              "host": ["{{base_url}}"],
+              "path": ["subscriptions", "success"]
+            },
+            "description": "Success callback after Stripe checkout completion"
+          }
+        },
+        {
+          "name": "Checkout Cancel",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/subscriptions/cancel",
+              "host": ["{{base_url}}"],
+              "path": ["subscriptions", "cancel"]
+            },
+            "description": "Cancel callback when user cancels Stripe checkout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notification Triggers",
+      "item": [
+        {
+          "name": "List Team Notification Triggers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/teams/{{team_id}}/notification_triggers",
+              "host": ["{{base_url}}"],
+              "path": ["teams", "{{team_id}}", "notification_triggers"]
+            },
+            "description": "Get all notification triggers for a team"
+          }
+        },
+        {
+          "name": "Get Notification Trigger",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/teams/{{team_id}}/notification_triggers/:trigger_id",
+              "host": ["{{base_url}}"],
+              "path": ["teams", "{{team_id}}", "notification_triggers", ":trigger_id"],
+              "variable": [
+                {
+                  "key": "trigger_id",
+                  "value": "",
+                  "description": "Notification trigger ID"
+                }
+              ]
+            },
+            "description": "Get details of a specific notification trigger"
+          }
+        },
+        {
+          "name": "Create Notification Trigger",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Document Upload Alert\",\n  \"trigger_type\": \"document_upload\",\n  \"conditions\": {\n    \"file_types\": [\"pdf\", \"docx\"]\n  },\n  \"actions\": {\n    \"email\": true,\n    \"in_app\": true\n  },\n  \"recipients\": [\"{{user_id}}\"],\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/teams/{{team_id}}/notification_triggers",
+              "host": ["{{base_url}}"],
+              "path": ["teams", "{{team_id}}", "notification_triggers"]
+            },
+            "description": "Create a new notification trigger for a team"
+          }
+        },
+        {
+          "name": "Update Notification Trigger",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Trigger Name\",\n  \"active\": false\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/teams/{{team_id}}/notification_triggers/:trigger_id",
+              "host": ["{{base_url}}"],
+              "path": ["teams", "{{team_id}}", "notification_triggers", ":trigger_id"],
+              "variable": [
+                {
+                  "key": "trigger_id",
+                  "value": "",
+                  "description": "Notification trigger ID"
+                }
+              ]
+            },
+            "description": "Update a notification trigger"
+          }
+        },
+        {
+          "name": "Delete Notification Trigger",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/teams/{{team_id}}/notification_triggers/:trigger_id",
+              "host": ["{{base_url}}"],
+              "path": ["teams", "{{team_id}}", "notification_triggers", ":trigger_id"],
+              "variable": [
+                {
+                  "key": "trigger_id",
+                  "value": "",
+                  "description": "Notification trigger ID"
+                }
+              ]
+            },
+            "description": "Delete a notification trigger"
+          }
+        },
+        {
+          "name": "Activate Notification Trigger",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/teams/{{team_id}}/notification_triggers/:trigger_id/activate",
+              "host": ["{{base_url}}"],
+              "path": ["teams", "{{team_id}}", "notification_triggers", ":trigger_id", "activate"],
+              "variable": [
+                {
+                  "key": "trigger_id",
+                  "value": "",
+                  "description": "Notification trigger ID"
+                }
+              ]
+            },
+            "description": "Activate a notification trigger"
+          }
+        },
+        {
+          "name": "Deactivate Notification Trigger",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/teams/{{team_id}}/notification_triggers/:trigger_id/deactivate",
+              "host": ["{{base_url}}"],
+              "path": ["teams", "{{team_id}}", "notification_triggers", ":trigger_id", "deactivate"],
+              "variable": [
+                {
+                  "key": "trigger_id",
+                  "value": "",
+                  "description": "Notification trigger ID"
+                }
+              ]
+            },
+            "description": "Deactivate a notification trigger"
+          }
+        },
+        {
+          "name": "Process Notification Triggers",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/teams/{{team_id}}/notification_triggers/process_triggers",
+              "host": ["{{base_url}}"],
+              "path": ["teams", "{{team_id}}", "notification_triggers", "process_triggers"]
+            },
+            "description": "Manually process notification triggers for a team"
+          }
+        },
+        {
+          "name": "Get Notification Trigger Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/teams/{{team_id}}/notification_triggers/stats",
+              "host": ["{{base_url}}"],
+              "path": ["teams", "{{team_id}}", "notification_triggers", "stats"]
+            },
+            "description": "Get statistics for notification triggers"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Contacts",
+      "item": [
+        {
+          "name": "List Contacts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/contacts?vendor_type=Electrician&favorites=true&search=john&sort_by=name&sort_direction=asc",
+              "host": ["{{base_url}}"],
+              "path": ["contacts"],
+              "query": [
+                {
+                  "key": "vendor_type",
+                  "value": "Electrician",
+                  "description": "Filter by vendor type (optional)"
+                },
+                {
+                  "key": "provider",
+                  "value": "gmail",
+                  "description": "Filter by external provider (optional)"
+                },
+                {
+                  "key": "favorites",
+                  "value": "true",
+                  "description": "Filter by favorite status (optional)"
+                },
+                {
+                  "key": "search",
+                  "value": "john",
+                  "description": "Search query (optional)"
+                },
+                {
+                  "key": "sort_by",
+                  "value": "name",
+                  "description": "Sort by field (optional)"
+                },
+                {
+                  "key": "sort_direction",
+                  "value": "asc",
+                  "description": "Sort direction (optional)"
+                }
+              ]
+            },
+            "description": "List all contacts for the authenticated user with optional filtering and sorting"
+          }
+        },
+        {
+          "name": "Get Contact",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/contacts/:contact_id",
+              "host": ["{{base_url}}"],
+              "path": ["contacts", ":contact_id"],
+              "variable": [
+                {
+                  "key": "contact_id",
+                  "value": "",
+                  "description": "Contact ID"
+                }
+              ]
+            },
+            "description": "Get a specific contact by ID"
+          }
+        },
+        {
+          "name": "Create Contact",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contact\": {\n    \"vendor_type\": \"Electrician\",\n    \"company_name\": \"ABC Electric\",\n    \"individual_name\": \"John Smith\",\n    \"phone_number\": \"555-123-4567\",\n    \"email\": \"john@abcelectric.com\",\n    \"website\": \"https://abcelectric.com\",\n    \"license\": \"LIC123456\",\n    \"notes\": \"Great electrician\",\n    \"is_favorite\": false\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/contacts",
+              "host": ["{{base_url}}"],
+              "path": ["contacts"]
+            },
+            "description": "Create a new contact"
+          }
+        },
+        {
+          "name": "Update Contact",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contact\": {\n    \"company_name\": \"Updated Company Name\",\n    \"notes\": \"Updated notes\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/contacts/:contact_id",
+              "host": ["{{base_url}}"],
+              "path": ["contacts", ":contact_id"],
+              "variable": [
+                {
+                  "key": "contact_id",
+                  "value": "",
+                  "description": "Contact ID"
+                }
+              ]
+            },
+            "description": "Update an existing contact"
+          }
+        },
+        {
+          "name": "Delete Contact",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/contacts/:contact_id",
+              "host": ["{{base_url}}"],
+              "path": ["contacts", ":contact_id"],
+              "variable": [
+                {
+                  "key": "contact_id",
+                  "value": "",
+                  "description": "Contact ID"
+                }
+              ]
+            },
+            "description": "Delete a contact"
+          }
+        },
+        {
+          "name": "Toggle Contact Favorite",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/contacts/:contact_id/toggle_favorite",
+              "host": ["{{base_url}}"],
+              "path": ["contacts", ":contact_id", "toggle_favorite"],
+              "variable": [
+                {
+                  "key": "contact_id",
+                  "value": "",
+                  "description": "Contact ID"
+                }
+              ]
+            },
+            "description": "Toggle the favorite status of a contact"
+          }
+        },
+        {
+          "name": "Search Contacts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/contacts/search?q=john",
+              "host": ["{{base_url}}"],
+              "path": ["contacts", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "john",
+                  "description": "Search query"
+                }
+              ]
+            },
+            "description": "Search contacts by name, company, email, or phone"
+          }
+        },
+        {
+          "name": "Get Contact Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/contacts/stats",
+              "host": ["{{base_url}}"],
+              "path": ["contacts", "stats"]
+            },
+            "description": "Get contact statistics for the authenticated user"
+          }
+        },
+        {
+          "name": "Bulk Import Contacts",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contacts\": [\n    {\n      \"vendor_type\": \"Electrician\",\n      \"company_name\": \"ABC Electric\",\n      \"individual_name\": \"John Smith\",\n      \"phone_number\": \"555-123-4567\",\n      \"email\": \"john@abcelectric.com\",\n      \"website\": \"https://abcelectric.com\",\n      \"license\": \"LIC123456\",\n      \"notes\": \"Great electrician\",\n      \"is_favorite\": false\n    },\n    {\n      \"vendor_type\": \"Hvac\",\n      \"company_name\": \"XYZ HVAC\",\n      \"individual_name\": \"Jane Doe\",\n      \"phone_number\": \"555-987-6543\",\n      \"email\": \"jane@xyzhvac.com\",\n      \"website\": \"https://xyzhvac.com\",\n      \"license\": \"LIC789012\",\n      \"notes\": \"Reliable HVAC service\",\n      \"is_favorite\": true\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/contacts/import",
+              "host": ["{{base_url}}"],
+              "path": ["contacts", "import"]
+            },
+            "description": "Import multiple contacts at once"
+          }
+        },
+        {
+          "name": "Import Contacts from Provider",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"provider\": \"gmail\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/contacts/import_from_provider",
+              "host": ["{{base_url}}"],
+              "path": ["contacts", "import_from_provider"]
+            },
+            "description": "Import contacts from a connected email provider (Gmail or Outlook)"
+          }
+        },
+        {
+          "name": "Search Provider Contacts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/contacts/search_provider?provider=gmail&q=john",
+              "host": ["{{base_url}}"],
+              "path": ["contacts", "search_provider"],
+              "query": [
+                {
+                  "key": "provider",
+                  "value": "gmail",
+                  "description": "Provider to search (gmail or outlook)"
+                },
+                {
+                  "key": "q",
+                  "value": "john",
+                  "description": "Search query"
+                }
+              ]
+            },
+            "description": "Search contacts from a connected email provider (Gmail or Outlook)"
+          }
+        }
+      ]
+    }
+  ]
+}

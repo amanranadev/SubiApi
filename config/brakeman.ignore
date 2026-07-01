@@ -1,0 +1,189 @@
+{
+  "ignored_warnings": [
+    {
+      "warning_type": "Redirect",
+      "warning_code": 18,
+      "fingerprint": "17a2faee8e3f0e2ec2f39323142a8f64c8861951bbf2da2f8639c421e7a201d7",
+      "check_name": "Redirect",
+      "message": "Possible unprotected redirect",
+      "file": "app/controllers/omniauth_callbacks_controller.rb",
+      "line": 111,
+      "link": "https://brakemanscanner.org/docs/warning_types/redirect/",
+      "code": "redirect_to(\"#{ENV[\"FRONTEND_URL\"]}/auth/callback?token=#{User.from_omniauth(request.env[\"omniauth.auth\"], authenticate_from_state_token).generate_jwt}\", :allow_other_host => true)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "OmniauthCallbacksController",
+        "method": "microsoft_graph"
+      },
+      "user_input": "User.from_omniauth(request.env[\"omniauth.auth\"], authenticate_from_state_token).generate_jwt",
+      "confidence": "Weak",
+      "cwe_id": [
+        601
+      ],
+      "note": ""
+    },
+    {
+      "warning_type": "Redirect",
+      "warning_code": 18,
+      "fingerprint": "32010b2184f421bb5dc3b7a33ceb3dbdab68f1ae5d3579930334c526100be285",
+      "check_name": "Redirect",
+      "message": "Possible unprotected redirect",
+      "file": "app/controllers/omniauth_callbacks_controller.rb",
+      "line": 54,
+      "link": "https://brakemanscanner.org/docs/warning_types/redirect/",
+      "code": "redirect_to(\"#{ENV[\"FRONTEND_URL\"]}/auth/callback?token=#{User.from_omniauth(request.env[\"omniauth.auth\"], authenticate_from_state_token).generate_jwt}\", :allow_other_host => true)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "OmniauthCallbacksController",
+        "method": "google_oauth2"
+      },
+      "user_input": "User.from_omniauth(request.env[\"omniauth.auth\"], authenticate_from_state_token).generate_jwt",
+      "confidence": "Weak",
+      "cwe_id": [
+        601
+      ],
+      "note": ""
+    },
+    {
+      "warning_type": "Redirect",
+      "warning_code": 18,
+      "fingerprint": "67ff91af329ce86e813e07f5047c02cd64618cb4dd5d8152bed02c797d916e69",
+      "check_name": "Redirect",
+      "message": "Possible unprotected redirect",
+      "file": "app/controllers/omniauth_callbacks_controller.rb",
+      "line": 28,
+      "link": "https://brakemanscanner.org/docs/warning_types/redirect/",
+      "code": "redirect_to(\"/api/auth/google_oauth2?prompt=consent&login_hint=#{CGI.escape((User.from_omniauth(request.env[\"omniauth.auth\"], authenticate_from_state_token).connected_accounts.find_by(:provider => \"google_oauth2\", :uid => request.env[\"omniauth.auth\"].uid).auth_data.dig(\"email\") or User.from_omniauth(request.env[\"omniauth.auth\"], authenticate_from_state_token).email))}&state=#{User.from_omniauth(request.env[\"omniauth.auth\"], authenticate_from_state_token).generate_jwt}\", :allow_other_host => true)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "OmniauthCallbacksController",
+        "method": "google_oauth2"
+      },
+      "user_input": "User.from_omniauth(request.env[\"omniauth.auth\"], authenticate_from_state_token).generate_jwt",
+      "confidence": "Weak",
+      "cwe_id": [
+        601
+      ],
+      "note": ""
+    },
+    {
+      "warning_type": "Redirect",
+      "warning_code": 18,
+      "fingerprint": "67ff91af329ce86e813e07f5047c02cd64618cb4dd5d8152bed02c797d916e69",
+      "check_name": "Redirect",
+      "message": "Possible unprotected redirect",
+      "file": "app/controllers/omniauth_callbacks_controller.rb",
+      "line": 40,
+      "link": "https://brakemanscanner.org/docs/warning_types/redirect/",
+      "code": "redirect_to(\"/api/auth/google_oauth2?prompt=consent&login_hint=#{CGI.escape((User.from_omniauth(request.env[\"omniauth.auth\"], authenticate_from_state_token).connected_accounts.find_by(:provider => \"google_oauth2\", :uid => request.env[\"omniauth.auth\"].uid).auth_data.dig(\"email\") or User.from_omniauth(request.env[\"omniauth.auth\"], authenticate_from_state_token).email))}&state=#{User.from_omniauth(request.env[\"omniauth.auth\"], authenticate_from_state_token).generate_jwt}\", :allow_other_host => true)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "OmniauthCallbacksController",
+        "method": "google_oauth2"
+      },
+      "user_input": "User.from_omniauth(request.env[\"omniauth.auth\"], authenticate_from_state_token).generate_jwt",
+      "confidence": "Weak",
+      "cwe_id": [
+        601
+      ],
+      "note": ""
+    },
+    {
+      "warning_type": "Mass Assignment",
+      "warning_code": 105,
+      "fingerprint": "d6c2ccfdd8896df28dd2cb07ffb678f93f402cb8d8133094e2fad8485c3a5fca",
+      "check_name": "PermitAttributes",
+      "message": "Potentially dangerous key allowed for mass assignment",
+      "file": "app/controllers/team_invitations_controller.rb",
+      "line": 250,
+      "link": "https://brakemanscanner.org/docs/warning_types/mass_assignment/",
+      "code": "params.permit(:role)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "TeamInvitationsController",
+        "method": "team_invitation_update_params"
+      },
+      "user_input": ":role",
+      "confidence": "Medium",
+      "cwe_id": [
+        915
+      ],
+      "note": ""
+    },
+    {
+      "warning_type": "Redirect",
+      "warning_code": 18,
+      "fingerprint": "e8e80c7a195298c33f270a070e9c0a5547e60093ea5f935b4d1382f81041ec0c",
+      "check_name": "Redirect",
+      "message": "Possible unprotected redirect",
+      "file": "app/controllers/omniauth_callbacks_controller.rb",
+      "line": 85,
+      "link": "https://brakemanscanner.org/docs/warning_types/redirect/",
+      "code": "redirect_to(\"/api/auth/microsoft_graph?prompt=consent&login_hint=#{CGI.escape((User.from_omniauth(request.env[\"omniauth.auth\"], authenticate_from_state_token).connected_accounts.find_by(:provider => \"microsoft_graph\", :uid => request.env[\"omniauth.auth\"].uid).auth_data.dig(\"email\") or User.from_omniauth(request.env[\"omniauth.auth\"], authenticate_from_state_token).email))}&state=#{User.from_omniauth(request.env[\"omniauth.auth\"], authenticate_from_state_token).generate_jwt}\", :allow_other_host => true)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "OmniauthCallbacksController",
+        "method": "microsoft_graph"
+      },
+      "user_input": "User.from_omniauth(request.env[\"omniauth.auth\"], authenticate_from_state_token).generate_jwt",
+      "confidence": "Weak",
+      "cwe_id": [
+        601
+      ],
+      "note": ""
+    },
+    {
+      "warning_type": "Redirect",
+      "warning_code": 18,
+      "fingerprint": "e8e80c7a195298c33f270a070e9c0a5547e60093ea5f935b4d1382f81041ec0c",
+      "check_name": "Redirect",
+      "message": "Possible unprotected redirect",
+      "file": "app/controllers/omniauth_callbacks_controller.rb",
+      "line": 97,
+      "link": "https://brakemanscanner.org/docs/warning_types/redirect/",
+      "code": "redirect_to(\"/api/auth/microsoft_graph?prompt=consent&login_hint=#{CGI.escape((User.from_omniauth(request.env[\"omniauth.auth\"], authenticate_from_state_token).connected_accounts.find_by(:provider => \"microsoft_graph\", :uid => request.env[\"omniauth.auth\"].uid).auth_data.dig(\"email\") or User.from_omniauth(request.env[\"omniauth.auth\"], authenticate_from_state_token).email))}&state=#{User.from_omniauth(request.env[\"omniauth.auth\"], authenticate_from_state_token).generate_jwt}\", :allow_other_host => true)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "OmniauthCallbacksController",
+        "method": "microsoft_graph"
+      },
+      "user_input": "User.from_omniauth(request.env[\"omniauth.auth\"], authenticate_from_state_token).generate_jwt",
+      "confidence": "Weak",
+      "cwe_id": [
+        601
+      ],
+      "note": ""
+    },
+    {
+      "warning_type": "Mass Assignment",
+      "warning_code": 105,
+      "fingerprint": "f659150b6293576f1b3edbbdc8648ec9d057fbe51e71edcd08b1ef473f8d65e5",
+      "check_name": "PermitAttributes",
+      "message": "Potentially dangerous key allowed for mass assignment",
+      "file": "app/controllers/team_invitations_controller.rb",
+      "line": 245,
+      "link": "https://brakemanscanner.org/docs/warning_types/mass_assignment/",
+      "code": "params.permit(:email, :role)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "TeamInvitationsController",
+        "method": "team_invitation_params"
+      },
+      "user_input": ":role",
+      "confidence": "Medium",
+      "cwe_id": [
+        915
+      ],
+      "note": ""
+    }
+  ],
+  "brakeman_version": "7.1.0"
+}

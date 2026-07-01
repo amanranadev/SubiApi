@@ -1,0 +1,3013 @@
+contingency_timeline:
+- form: 21 Residential PSA
+  section: Specific Term 7 / Earnest Money
+  event: Deliver Earnest Money
+  trigger: After mutual acceptance
+  default_days: 2
+  timeline_wording: Earnest Money Delivery Date = 2 days after mutual acceptance if left blank.
+  notes: Uses Form 21 computation of time.
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '1'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 21_residential_psa__specific_term_7_earnest_money__1bbff5351d
+  ui_group_id: 21_residential_psa
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: unknown
+    priority: normal
+- form: 21 Residential PSA
+  section: ¶23 FIRPTA
+  event: Seller delivers FIRPTA certification or exemption docs
+  trigger: After mutual acceptance
+  default_days: 10
+  timeline_wording: Seller must deliver required FIRPTA documentation within 10 days after mutual acceptance.
+  notes: Buyer may give Right to Terminate Notice; Seller then has 3 days to cure.
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '2'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 21_residential_psa__23_firpta__c50e0434fd
+  ui_group_id: 21_residential_psa
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: seller
+    priority: normal
+- form: 21 Residential PSA
+  section: ¶23 FIRPTA Right to Terminate
+  event: Seller cure period after Right to Terminate Notice
+  trigger: After Buyer's Right to Terminate Notice
+  default_days: null
+  timeline_wording: Seller has 3 days after Right to Terminate Notice to deliver FIRPTA docs.
+  notes: If not delivered, Buyer may terminate.
+  computation_rule: B
+  fixed_days: 3
+  hierarchy_level: Standalone
+  wbs: '3'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 21_residential_psa__23_firpta_right_to_terminate__27cadf1d8b
+  ui_group_id: 21_residential_psa
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: evidence
+    source_text: After Buyer's Right to Terminate Notice
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: seller
+    priority: normal
+- form: 21 Residential PSA
+  section: 15. Information Verification Period
+  event: Buyer to verify all information provided
+  trigger: After Mutual acceptance
+  default_days: 10
+  timeline_wording: Unless satisfied/waived, Buyer shall have the time period set forth in Specific Term No. 15 (10 days after
+    mutual acceptance if not filled in) to verify all information provided from Seller or Listing Brokerage Firm related to
+    the Property.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '4'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 21_residential_psa__15_information_verification_period__fddfd1fbc4
+  ui_group_id: 21_residential_psa
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After Mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: buyer
+    priority: normal
+- form: 21 Residential PSA
+  section: Computation of Time
+  event: Global day-count rule
+  trigger: Varies by clause
+  default_days: null
+  timeline_wording: Periods start day after triggering event. ≤5 days exclude weekends/legal holidays (except possession).
+    >5 days are calendar days; if last day is weekend/holiday, extend to next business/recording day.
+  notes: Apply to all PSA/addenda unless addendum overrides.
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '5'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 21_residential_psa__computation_of_time__874ebf038f
+  ui_group_id: 21_residential_psa
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: unknown
+    source_text: Varies by clause
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: unknown
+    priority: normal
+- form: 22A Financing
+  section: ¶1(a) Loan Application
+  event: Buyer to apply for loan and pay fee
+  trigger: After mutual acceptance
+  default_days: 5
+  timeline_wording: Buyer must apply for loan and pay fee within ___ days (5 days if blank) after mutual acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '6'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22a_financing__1_a_loan_application__f46345ca47
+  ui_group_id: 22a_financing
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: buyer
+    priority: normal
+- form: 22A Financing
+  section: ¶2(a)(i) Seller may give Notice to Perform
+  event: Earliest date Seller can send Notice to Perform
+  trigger: After mutual acceptance
+  default_days: 21
+  timeline_wording: Seller may give Notice to Perform any time ___ days (21 days if blank) after mutual acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Parent
+  wbs: '7'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22a_financing__2_a_i_seller_may_give_notice_to_perform__333c303117
+  ui_group_id: 22a_financing
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: unknown
+    priority: high
+- form: 22A Financing
+  section: ¶2(a)(i)-(ii) Seller termination after Notice to Perform
+  event: Seller may terminate if Buyer doesn't waive financing
+  trigger: After Notice to Perform delivered
+  default_days: null
+  timeline_wording: Seller may give Notice of Termination any time 3 days after delivery of Notice to Perform if Buyer hasn't
+    waived financing contingency.
+  notes: Fixed 3-day window.
+  computation_rule: B
+  fixed_days: 3
+  hierarchy_level: Child
+  wbs: '7.1'
+  parent_wbs: '7'
+  level: 2
+  rule_id: 22a_financing__2_a_i_ii_seller_termination_after_notice_to_perform__4fd6a791ff
+  ui_group_id: 22a_financing
+  ui_parent_wbs: '7'
+  ui_level: 2
+  trigger_meta:
+    type: evidence
+    source_text: After Notice to Perform delivered
+  depends_on_wbs: '7'
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: seller
+    priority: normal
+- form: 22A Financing
+  section: ¶2(b)(i) Automatic waiver
+  event: Financing contingency deemed waived
+  trigger: After mutual acceptance
+  default_days: 21
+  timeline_wording: Financing contingency deemed waived unless within ___ days (21 days if blank) after mutual acceptance
+    Buyer gives notice of termination.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Parent
+  wbs: '8'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22a_financing__2_b_i_automatic_waiver__f4a9cd8b70
+  ui_group_id: 22a_financing
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: unknown
+    priority: high
+- form: 22A Financing
+  section: ¶5(a) Low appraisal notice
+  event: Buyer notice of low appraisal / work orders
+  trigger: After Buyer receives appraisal
+  default_days: null
+  timeline_wording: Buyer has 3 days after receipt of appraisal to notify Seller of low value or appraisal work orders.
+  notes: Fixed 3 days.
+  computation_rule: B
+  fixed_days: 3
+  hierarchy_level: Parent
+  wbs: '9'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22a_financing__5_a_low_appraisal_notice__86f415b05d
+  ui_group_id: 22a_financing
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: evidence
+    source_text: After Buyer receives appraisal
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: high
+- form: 22A Financing
+  section: ¶5(b)(i) Seller response to low appraisal
+  event: Seller responds to Buyer's low appraisal notice
+  trigger: After Buyer's low appraisal notice
+  default_days: null
+  timeline_wording: Seller has 10 days after receiving Buyer's notice to respond (reconsideration, reduce price, proposal,
+    or reject).
+  notes: ''
+  computation_rule: B
+  fixed_days: 10
+  hierarchy_level: Child
+  wbs: '9.1'
+  parent_wbs: '9'
+  level: 2
+  rule_id: 22a_financing__5_b_i_seller_response_to_low_appraisal__75268dc335
+  ui_group_id: 22a_financing
+  ui_parent_wbs: '9'
+  ui_level: 2
+  trigger_meta:
+    type: evidence
+    source_text: After Buyer's low appraisal notice
+  depends_on_wbs: '9'
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: seller
+    priority: normal
+- form: 22A Financing
+  section: ¶5(b)(ii) Buyer reply after rejection/expiration
+  event: Buyer's reply to Seller rejection / no response
+  trigger: After Seller rejection or expiration of 10-day period
+  default_days: null
+  timeline_wording: Buyer has 3 days from earlier of Seller rejection or expiration of Seller's response period to terminate
+    or waive.
+  notes: ''
+  computation_rule: B
+  fixed_days: 3
+  hierarchy_level: Sub-child
+  wbs: 9.1.1
+  parent_wbs: '9.1'
+  level: 3
+  rule_id: 22a_financing__5_b_ii_buyer_reply_after_rejection_expiration__5802418c39
+  ui_group_id: 22a_financing
+  ui_parent_wbs: '9.1'
+  ui_level: 3
+  trigger_meta:
+    type: evidence
+    source_text: After Seller rejection or expiration of 10-day period
+  depends_on_wbs: '9.1'
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 22A Financing
+  section: ¶5(b)(iii) Buyer reply to Seller proposal
+  event: Buyer's reply when Seller proposes price change
+  trigger: After Seller proposal
+  default_days: null
+  timeline_wording: Buyer has 3 days after Seller's proposal to terminate, waive, or accept proposal.
+  notes: ''
+  computation_rule: B
+  fixed_days: 3
+  hierarchy_level: Sub-child
+  wbs: 9.1.2
+  parent_wbs: '9.1'
+  level: 3
+  rule_id: 22a_financing__5_b_iii_buyer_reply_to_seller_proposal__250255b5d1
+  ui_group_id: 22a_financing
+  ui_parent_wbs: '9.1'
+  ui_level: 3
+  trigger_meta:
+    type: evidence
+    source_text: After Seller proposal
+  depends_on_wbs: '9.1'
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 22A Financing
+  section: ¶5(c) Appraisal work orders
+  event: Buyer notice re appraisal work orders
+  trigger: After receipt of appraisal with work orders
+  default_days: null
+  timeline_wording: Buyer has 3 days after receiving appraisal with work orders to require Seller to complete or waive completion.
+  notes: ''
+  computation_rule: B
+  fixed_days: 3
+  hierarchy_level: Sub-child
+  wbs: 9.1.3
+  parent_wbs: '9.1'
+  parent_row: 12
+  level: 3
+  rule_id: 22a_financing__5_c_appraisal_work_orders__0c027a8ad0
+  ui_group_id: 22a_financing
+  ui_parent_wbs: '9.1'
+  ui_level: 3
+  trigger_meta:
+    type: evidence
+    source_text: After receipt of appraisal with work orders
+  depends_on_wbs: '9.1'
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 22A Financing
+  section: ¶6(b) Automatic extension of Closing
+  event: Automatic extension if lender not ready
+  trigger: On Closing Date
+  default_days: null
+  timeline_wording: If lender unable to close for reasons not Buyer's fault, Closing Date automatically extended up to 4 days.
+  notes: Fixed max 4-day extension.
+  computation_rule: B
+  fixed_days: 4
+  hierarchy_level: Standalone
+  wbs: '10'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22a_financing__6_b_automatic_extension_of_closing__2caf2c63de
+  ui_group_id: 22a_financing
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: unknown
+    source_text: On Closing Date
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: unknown
+    priority: normal
+- form: 22AA Appraisal
+  section: Low Appraisal notice deadline
+  event: Buyer notice of Low Appraisal
+  trigger: After mutual acceptance
+  default_days: 20
+  timeline_wording: Buyer must give notice of Low Appraisal within ___ days (20 days if blank) after mutual acceptance or
+    contingency deemed satisfied.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '11'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22aa_appraisal__low_appraisal_notice_deadline__051a6eccdc
+  ui_group_id: 22aa_appraisal
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: buyer
+    priority: normal
+- form: 22AA Appraisal
+  section: Seller response to Low Appraisal
+  event: Seller responds to Buyer's Low Appraisal notice
+  trigger: After Buyer's notice
+  default_days: null
+  timeline_wording: Seller has 10 days after receiving Buyer's notice to respond (reconsideration, reduce price, proposal,
+    or reject).
+  notes: ''
+  computation_rule: B
+  fixed_days: 10
+  hierarchy_level: Child
+  wbs: '11.1'
+  parent_wbs: '11'
+  level: 2
+  rule_id: 22aa_appraisal__seller_response_to_low_appraisal__3c97f74042
+  ui_group_id: 22aa_appraisal
+  ui_parent_wbs: '11'
+  ui_level: 2
+  trigger_meta:
+    type: evidence
+    source_text: After Buyer's notice
+  depends_on_wbs: '11'
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: seller
+    priority: normal
+- form: 22AA Appraisal
+  section: Buyer reply
+  event: Buyer reply after Seller response / expiration
+  trigger: After Seller response or expiration of 10-day period
+  default_days: null
+  timeline_wording: Buyer has 3 days from earlier of Seller rejection or expiration of Seller's response period to terminate
+    or waive.
+  notes: ''
+  computation_rule: B
+  fixed_days: 3
+  hierarchy_level: Sub-child
+  wbs: 11.1.1
+  parent_wbs: '11.1'
+  parent_row: null
+  level: 3
+  rule_id: 22aa_appraisal__buyer_reply__b7aeec23fb
+  ui_group_id: 22aa_appraisal
+  ui_parent_wbs: '11.1'
+  ui_level: 3
+  trigger_meta:
+    type: evidence
+    source_text: After Seller response or expiration of 10-day period
+  depends_on_wbs: '11.1'
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 22AD Increased Down Payment
+  section: All notice paragraphs
+  event: Buyer/Seller response to increased down payment notice
+  trigger: After delivery of counterpart notice
+  default_days: 3
+  timeline_wording: Unless otherwise filled, each response period is ___ days (3 days if blank).
+  notes: Most timelines on 22AD default to 3 days.
+  computation_rule: B
+  hierarchy_level: Standalone
+  wbs: '15'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22ad_increased_down_payment__all_notice_paragraphs__ffefa0382f
+  ui_group_id: 22ad_increased_down_payment
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: evidence
+    source_text: After delivery of counterpart notice
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 22AC Loan/Lender Change
+  section: Buyer application period
+  event: Buyer to apply with new lender/loan
+  trigger: After Seller consent to change
+  default_days: 3
+  timeline_wording: Buyer must apply for new loan within ___ days (3 days if blank) after Seller consents.
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Standalone
+  wbs: '16'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22ac_loan_lender_change__buyer_application_period__f1e76f7097
+  ui_group_id: 22ac_loan_lender_change
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: unknown
+    source_text: After Seller consent to change
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 22FSBO FSBO
+  section: Foreclosure disclosure paragraph
+  event: Buyer termination after foreclosure notice
+  trigger: After Seller's notice property is scheduled for foreclosure sale
+  default_days: 5
+  timeline_wording: Buyer may terminate within 5 days after receipt of Seller's foreclosure notice.
+  notes: ''
+  computation_rule: B
+  fixed_days: 5
+  hierarchy_level: Standalone
+  wbs: '17'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22fsbo_fsbo__foreclosure_disclosure_paragraph__9bc2f5c0dc
+  ui_group_id: 22fsbo_fsbo
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: unknown
+    source_text: After Seller's notice property is scheduled for foreclosure sale
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 22J Lead (Sale)
+  section: Inspection period
+  event: Buyer's lead-based paint inspection period
+  trigger: After mutual acceptance / delivery of signed disclosure
+  default_days: 10
+  timeline_wording: Buyer has ___ days (10 days if blank) to conduct risk assessment/inspection for lead-based paint hazards.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '100'
+  parent_wbs: null
+  level: 1
+  rule_id: 22j_lead_sale__inspection_period__f04670e000
+  ui_group_id: 22j_lead_sale
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance / delivery of signed disclosure
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: buyer
+    priority: normal
+- form: 22K Utilities
+  section: Term A / ¶1 agreement period
+  event: Buyer and Seller to agree re utilities
+  trigger: After mutual acceptance
+  default_days: 5
+  timeline_wording: Seller shall provide the Listing Broker or Buyer Broker with the names and addresses of all utility providers
+    having lien rights affecting the Property
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '19'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22k_utilities__term_a_1_agreement_period__c623c4b52e
+  ui_group_id: 22k_utilities
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: buyer
+    priority: normal
+- form: 22L Lease Review
+  section: ¶1 Seller give records period
+  event: Buyer to review leases and related Materials
+  trigger: After receipt of Materials
+  default_days: 10
+  timeline_wording: Seller shall make available to Buyer, as soon as practical, but no later than _______ days (10 days if
+    not filled in) after mutual acceptance
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Parent
+  wbs: '20'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22l_lease_review__1_seller_give_records_period__3fdedecd29
+  ui_group_id: 22l_lease_review
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: evidence
+    source_text: After receipt of Materials
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: high
+- form: 22L Lease Review
+  section: ¶2(a) Buyer review period
+  event: Seller election to cure / adjust price after disapproval
+  trigger: After Buyer's disapproval or termination notice
+  default_days: 5
+  timeline_wording: If Buyer does not give notice of disapproval within __________ days (5 days if not filled in) of receipt
+    of the above documents or the date that the above documents are due, then this lease review contingency shall conclusively
+    be deemed satisfied (waived).
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Child
+  wbs: '20.1'
+  parent_wbs: '20'
+  parent_row: 26
+  level: 2
+  rule_id: 22l_lease_review__2_a_buyer_review_period__039e881984
+  ui_group_id: 22l_lease_review
+  ui_parent_wbs: '20'
+  ui_level: 2
+  trigger_meta:
+    type: evidence
+    source_text: After Buyer's disapproval or termination notice
+  depends_on_wbs: '20'
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: seller
+    priority: normal
+- form: 22LA Land/Acreage
+  section: Survey contingency
+  event: Buyer obtain and review survey
+  trigger: After mutual acceptance / receipt of survey
+  default_days: 20
+  timeline_wording: Buyer has ___ days (10 days if blank) to obtain/review survey and give disapproval notice.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '21'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22la_land_acreage__survey_contingency__16589cba94
+  ui_group_id: 22la_land_acreage
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance / receipt of survey
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: buyer
+    priority: normal
+- form: 22LA Land/Acreage
+  section: CRP Program/ Crops/land review
+  event: Seller delievers  all docuements
+  trigger: After mutual acceptance
+  default_days: 10
+  timeline_wording: Seller shall deliver to Buyer all documents related to such programs within _____ (10 days if not filled
+    in) after mutual acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '22'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22la_land_acreage__crp_program_crops_land_review__76e003d00a
+  ui_group_id: 22la_land_acreage
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: seller
+    priority: normal
+- form: 22D Optional Clauses
+  section: ¶7 Leased Property – Seller delivery
+  event: Seller delivers leases for leased items
+  trigger: After mutual acceptance
+  default_days: 5
+  timeline_wording: If selected, Seller must provide leases for leased items within ___ days (5 days if blank) after mutual
+    acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Parent
+  wbs: '23'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22d_optional_clauses__7_leased_property_seller_delivery__c3e5183b07
+  ui_group_id: 22d_optional_clauses
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: seller
+    priority: high
+- form: 22D Optional Clauses
+  section: ¶7 Leased Property – Buyer review
+  event: Buyer review of leased-item leases
+  trigger: After receipt or due date (whichever earlier)
+  default_days: 5
+  timeline_wording: Lease review contingency waived unless Buyer disapproves within ___ days (5 days if blank) after receipt
+    or due date, whichever is earlier.
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Child
+  wbs: '23.1'
+  parent_wbs: '23'
+  parent_row: 30
+  level: 2
+  rule_id: 22d_optional_clauses__7_leased_property_buyer_review__9b151cc22a
+  ui_group_id: 22d_optional_clauses
+  ui_parent_wbs: '23'
+  ui_level: 2
+  trigger_meta:
+    type: evidence
+    source_text: After receipt or due date (whichever earlier)
+  depends_on_wbs: '23'
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 22D Optional Clauses
+  section: ¶8 HOA – Seller delivery
+  event: Seller delivers HOA docs
+  trigger: After mutual acceptance
+  default_days: 10
+  timeline_wording: If selected, Seller must provide specified HOA docs within ___ days (10 days if blank) after mutual acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Parent
+  wbs: '24'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22d_optional_clauses__8_hoa_seller_delivery__5b7c67442a
+  ui_group_id: 22d_optional_clauses
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: seller
+    priority: high
+- form: 22D Optional Clauses
+  section: ¶8 HOA – Buyer review
+  event: Buyer review of HOA docs
+  trigger: After receipt or due date (whichever earlier)
+  default_days: 5
+  timeline_wording: HOA review contingency waived unless Buyer disapproves within ___ days (5 days if blank) after receipt
+    or due date.
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Child
+  wbs: '24.1'
+  parent_wbs: '24'
+  parent_row: 32
+  level: 2
+  rule_id: 22d_optional_clauses__8_hoa_buyer_review__7ce8ec68a5
+  ui_group_id: 22d_optional_clauses
+  ui_parent_wbs: '24'
+  ui_level: 2
+  trigger_meta:
+    type: evidence
+    source_text: After receipt or due date (whichever earlier)
+  depends_on_wbs: '24'
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 22B Buyer's Sale Contingency
+  section: ¶1 Contingency Period
+  event: Buyer must sell Buyer's Property or waive
+  trigger: After mutual acceptance
+  default_days: 45
+  timeline_wording: Buyer's Property must be sold on or before stated date (45 days after mutual acceptance if blank).
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Parent
+  wbs: '101'
+  parent_wbs: null
+  level: 1
+  rule_id: 22b_buyer_s_sale_contingency__1_contingency_period__58b2603945
+  ui_group_id: 22b_buyer_s_sale_contingency
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: buyer
+    priority: high
+- form: 22B Buyer's Sale Contingency
+  section: ¶1(a) Listing
+  event: Buyer lists Buyer's Property on MLS
+  trigger: After mutual acceptance
+  default_days: 5
+  timeline_wording: Buyer must list Property within ___ days (5 days if blank) after mutual acceptance.
+  notes: If not done, contingency and other conditions are deemed waived.
+  computation_rule: A
+  hierarchy_level: Child
+  wbs: '101.1'
+  parent_wbs: '101'
+  level: 2
+  rule_id: 22b_buyer_s_sale_contingency__1_a_listing__7e168867d1
+  ui_group_id: 22b_buyer_s_sale_contingency
+  ui_parent_wbs: '101'
+  ui_level: 2
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: buyer
+    priority: normal
+- form: 22B Buyer's Sale Contingency
+  section: ¶3 Loan application timing
+  event: Loan application when Form 22A is used
+  trigger: After mutual acceptance or after contingency satisfied
+  default_days: 5
+  timeline_wording: Buyer must apply for loan within ___ days (5 days if blank) after mutual acceptance or after satisfying
+    this contingency (depending on checked box).
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Child
+  wbs: '101.2'
+  parent_wbs: '101'
+  level: 2
+  rule_id: 22b_buyer_s_sale_contingency__3_loan_application_timing__78f59c60ec
+  ui_group_id: 22b_buyer_s_sale_contingency
+  ui_parent_wbs: '101'
+  ui_level: 2
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance or after contingency satisfied
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: unknown
+    priority: normal
+- form: 22B Buyer's Sale Contingency
+  section: ¶4 Bump Period
+  event: Buyer's time to waive/satisfy after bump
+  trigger: After Seller bump notice
+  default_days: 5
+  timeline_wording: Buyer has ___ days (5 days if blank) or until Contingency Period expires, whichever is earlier, to waive/satisfy.
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Child
+  wbs: '101.3'
+  parent_wbs: '101'
+  level: 2
+  rule_id: 22b_buyer_s_sale_contingency__4_bump_period__b0ca38d34e
+  ui_group_id: 22b_buyer_s_sale_contingency
+  ui_parent_wbs: '101'
+  ui_level: 2
+  trigger_meta:
+    type: unknown
+    source_text: After Seller bump notice
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 22B Buyer's Sale Contingency
+  section: ¶5 Notice of sale / closing offset
+  event: Notice Buyer's Property is sold & closing offset
+  trigger: After Buyer enters contract and then closes
+  default_days: null
+  timeline_wording: Buyer must notify within 2 days of entering sale contract; closing of subject Property occurs 3 days after
+    closing of Buyer's Property.
+  notes: ''
+  computation_rule: B
+  fixed_days: 2
+  hierarchy_level: Child
+  wbs: '101.4'
+  parent_wbs: '101'
+  level: 2
+  rule_id: 22b_buyer_s_sale_contingency__5_notice_of_sale_closing_offset__2a683e1d2b
+  ui_group_id: 22b_buyer_s_sale_contingency
+  ui_parent_wbs: '101'
+  ui_level: 2
+  trigger_meta:
+    type: unknown
+    source_text: After Buyer enters contract and then closes
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: unknown
+    priority: normal
+- form: 22B Buyer's Sale Contingency
+  section: ¶6 Failure to close
+  event: Notice that Buyer's Property sale failed
+  trigger: After Buyer learns sale failed
+  default_days: null
+  timeline_wording: Buyer must notify Seller within 2 days of learning Buyer's Property sale failed.
+  notes: ''
+  computation_rule: B
+  fixed_days: 2
+  hierarchy_level: Child
+  wbs: '101.5'
+  parent_wbs: '101'
+  level: 2
+  rule_id: 22b_buyer_s_sale_contingency__6_failure_to_close__f2628b31f5
+  ui_group_id: 22b_buyer_s_sale_contingency
+  ui_parent_wbs: '101'
+  ui_level: 2
+  trigger_meta:
+    type: unknown
+    source_text: After Buyer learns sale failed
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: unknown
+    priority: normal
+- form: 22C Seller Financing
+  section: ¶1(B) DFI waiver/exemption – Seller notice
+  event: Seller notice of DFI waiver or exemption
+  trigger: After mutual acceptance
+  default_days: 5
+  timeline_wording: Seller must obtain waiver or identify exemption and notify Buyer within ___ days (5 days if blank) after
+    mutual acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '31'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22c_seller_financing__1_b_dfi_waiver_exemption_seller_notice__2d3df1645e
+  ui_group_id: 22c_seller_financing
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: seller
+    priority: normal
+- form: 22C Seller Financing
+  section: ¶1(B) Seller right to terminate
+  event: Seller termination if waiver not granted
+  trigger: After mutual acceptance
+  default_days: 5
+  timeline_wording: If Seller not exempt and DFI does not grant waiver, Seller may terminate within ___ days (5 days if blank)
+    of mutual acceptance, if Seller applied in good faith.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '32'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22c_seller_financing__1_b_seller_right_to_terminate__4f10ee0820
+  ui_group_id: 22c_seller_financing
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: seller
+    priority: normal
+- form: 22C Seller Financing
+  section: ¶1(E) Attorney review contingency
+  event: Buyer/Seller counsel review period
+  trigger: After mutual acceptance
+  default_days: 5
+  timeline_wording: Unless a party gives written disapproval within ___ days (5 days if blank) after mutual acceptance, attorney
+    review contingency is deemed satisfied.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '33'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22c_seller_financing__1_e_attorney_review_contingency__49397b0fe0
+  ui_group_id: 22c_seller_financing
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: buyer
+    priority: normal
+- form: 22C Seller Financing
+  section: ¶1(E) Counsel approval of modified terms
+  event: Counsel approval if terms differ from LPB forms
+  trigger: After mutual acceptance
+  default_days: 10
+  timeline_wording: If modified seller-financing terms, parties must obtain counsel approval within ___ days (10 days if blank)
+    after mutual acceptance or Agreement terminates.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '34'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22c_seller_financing__1_e_counsel_approval_of_modified_terms__b7df964a00
+  ui_group_id: 22c_seller_financing
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: unknown
+    priority: normal
+- form: 22C Seller Financing
+  section: ¶3(B) Consent of underlying lender
+  event: Obtain consent of existing lienholder
+  trigger: After mutual acceptance
+  default_days: 15
+  timeline_wording: If required, written consent of holder must be obtained within ___ days (15 days if blank) after mutual
+    acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '35'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22c_seller_financing__3_b_consent_of_underlying_lender__4873bc1fc0
+  ui_group_id: 22c_seller_financing
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: unknown
+    priority: normal
+- form: 22C Seller Financing
+  section: ¶3(D)(iv) Buyer review of assumed loan
+  event: Buyer review period for assumed loan
+  trigger: After mutual acceptance
+  default_days: 5
+  timeline_wording: If box checked, Buyer must disapprove within ___ days (5 days if blank) or contingency deemed satisfied.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '36'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22c_seller_financing__3_d_iv_buyer_review_of_assumed_loan__43245dc2b8
+  ui_group_id: 22c_seller_financing
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: buyer
+    priority: normal
+- form: 22C Seller Financing
+  section: ¶3(D)(v) Seller review of assumed loan
+  event: Seller review period for assumed loan
+  trigger: After mutual acceptance
+  default_days: 5
+  timeline_wording: If box checked, Seller must disapprove within ___ days (5 days if blank) or contingency deemed satisfied.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '37'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22c_seller_financing__3_d_v_seller_review_of_assumed_loan__900a1a25ae
+  ui_group_id: 22c_seller_financing
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: seller
+    priority: normal
+- form: 22E FIRPTA Certification
+  section: General
+  event: Implements FIRPTA certification delivery
+  trigger: Per PSA ¶23
+  default_days: null
+  timeline_wording: Used to document FIRPTA status; timelines are in Form 21, not on 22E itself.
+  notes: Use matching addendum for day-count.
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '38'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22e_firpta_certification__general__42e19e5746
+  ui_group_id: 22e_firpta_certification
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: unknown
+    source_text: Per PSA ¶23
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: unknown
+    priority: normal
+- form: 22FM Force Majeure
+  section: Force Majeure extension
+  event: Extension of contingency periods and closing
+  trigger: Upon qualifying Force Majeure event
+  default_days: 10
+  timeline_wording: Contingency periods and Closing Date extended by ___ days (10 days if blank) after event ends, as specified.
+  notes: Check form for exact sections selected.
+  computation_rule: B
+  hierarchy_level: Standalone
+  wbs: '39'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22fm_force_majeure__force_majeure_extension__a1d0147348
+  ui_group_id: 22fm_force_majeure
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: unknown
+    source_text: Upon qualifying Force Majeure event
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: unknown
+    priority: normal
+- form: 22SS Short Sale
+  section: ¶2 Short sale contingency
+  event: Seller to obtain lender consent
+  trigger: After mutual acceptance
+  default_days: 60
+  timeline_wording: Seller has ___ days (60 days if blank) after mutual acceptance to obtain written Lender Consent.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '40'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22ss_short_sale__2_short_sale_contingency__b45ebd51cc
+  ui_group_id: 22ss_short_sale
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: seller
+    priority: normal
+- form: 22SS Short Sale
+  section: ¶2 Non-consent notice
+  event: Seller notice that lender did not consent / conditions unacceptable
+  trigger: After Seller knows of non-consent / unacceptable conditions
+  default_days: null
+  timeline_wording: Seller must notify Buyer within 2 days.
+  notes: ''
+  computation_rule: B
+  fixed_days: 2
+  hierarchy_level: Standalone
+  wbs: '41'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22ss_short_sale__2_non_consent_notice__39b4b3e406
+  ui_group_id: 22ss_short_sale
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: unknown
+    source_text: After Seller knows of non-consent / unacceptable conditions
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: seller
+    priority: normal
+- form: 22SS Short Sale
+  section: ¶3 Additional offer notice
+  event: Seller notice of additional offers to creditor
+  trigger: After Seller submits other offer to creditor
+  default_days: null
+  timeline_wording: Seller must notify Buyer within 2 days of submitting another buyer's offer to creditor(s).
+  notes: ''
+  computation_rule: B
+  fixed_days: 2
+  hierarchy_level: Standalone
+  wbs: '42'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22ss_short_sale__3_additional_offer_notice__c4ee677412
+  ui_group_id: 22ss_short_sale
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: unknown
+    source_text: After Seller submits other offer to creditor
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: seller
+    priority: normal
+- form: 22SS Short Sale
+  section: ¶3 Buyer termination after additional offer
+  event: Buyer right to terminate after additional-offer notice
+  trigger: After Buyer receives additional-offer notice
+  default_days: null
+  timeline_wording: Buyer may terminate within 3 days after receiving notice.
+  notes: ''
+  computation_rule: B
+  fixed_days: 3
+  hierarchy_level: Standalone
+  wbs: '43'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22ss_short_sale__3_buyer_termination_after_additional_offer__2c1dbf6b10
+  ui_group_id: 22ss_short_sale
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: evidence
+    source_text: After Buyer receives additional-offer notice
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 22SS Short Sale
+  section: ¶5 Time computation override
+  event: Short-sale-specific time start rule
+  trigger: Notice of Lender Consent (for most items)
+  default_days: null
+  timeline_wording: Except as provided, timelines in Agreement begin on date of Notice of Lender Consent rather than mutual
+    acceptance, unless box checked to start at mutual acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '44'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22ss_short_sale__5_time_computation_override__e702878e6b
+  ui_group_id: 22ss_short_sale
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: unknown
+    source_text: Notice of Lender Consent (for most items)
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: unknown
+    priority: normal
+- form: 22SS Short Sale
+  section: ¶6 Closing Date
+  event: Closing date tied to Lender Consent
+  trigger: After Notice of Lender Consent
+  default_days: 30
+  timeline_wording: Closing Date shall be ___ days (30 days if blank) after Notice of Lender Consent.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '45'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22ss_short_sale__6_closing_date__95bacec128
+  ui_group_id: 22ss_short_sale
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: evidence
+    source_text: After Notice of Lender Consent
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: unknown
+    priority: normal
+- form: 22SI Sewer Inspection
+  section: ¶3 Contingency period
+  event: Buyer sewer-inspection disapproval
+  trigger: After mutual acceptance
+  default_days: 10
+  timeline_wording: Contingency waived unless Buyer gives notice of disapproval within ___ days (10 days if blank) after mutual
+    acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '46'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22si_sewer_inspection__3_contingency_period__42d018a379
+  ui_group_id: 22si_sewer_inspection
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: buyer
+    priority: normal
+- form: 22S Septic (General)
+  section: ¶3 Maintenance records
+  event: Seller to provide OSS maintenance records
+  trigger: After mutual acceptance
+  default_days: 10
+  timeline_wording: Seller must deliver maintenance records within ___ days (10 days if blank) after mutual acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '47'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22s_septic_general__3_maintenance_records__00552bcbb0
+  ui_group_id: 22s_septic_general
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: seller
+    priority: normal
+- form: 22S Septic (General)
+  section: ¶5 Inspection report delivery
+  event: Seller to provide OSS inspection report
+  trigger: After mutual acceptance
+  default_days: 10
+  timeline_wording: Seller must deliver inspection report within ___ days (10 days if blank) after mutual acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '48'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22s_septic_general__5_inspection_report_delivery__6f373b6fb0
+  ui_group_id: 22s_septic_general
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: seller
+    priority: normal
+- form: 22S Septic (General)
+  section: ¶6 Buyer disapproval
+  event: Buyer OSS inspection disapproval
+  trigger: After receipt of inspection report
+  default_days: 5
+  timeline_wording: Contingency waived unless Buyer disapproves within ___ days (5 days if blank) after receipt.
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Standalone
+  wbs: '49'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22s_septic_general__6_buyer_disapproval__d2c0c44e4e
+  ui_group_id: 22s_septic_general
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: evidence
+    source_text: After receipt of inspection report
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 22S-Mason Septic
+  section: ¶3 Maintenance records
+  event: Seller delivers OSS maintenance records
+  trigger: After mutual acceptance
+  default_days: 10
+  timeline_wording: Seller must deliver OSS maintenance records within ___ days (10 days if blank) after mutual acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Parent
+  wbs: '50'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22s_mason_septic__3_maintenance_records__42dc5cd728
+  ui_group_id: 22s_mason_septic
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: seller
+    priority: high
+- form: 22S-Mason Septic
+  section: ¶5 Inspection report delivery
+  event: Seller provides inspection report
+  trigger: After mutual acceptance
+  default_days: 10
+  timeline_wording: Seller must provide inspection report within ___ days (10 days if blank) after mutual acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Parent
+  wbs: '51'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22s_mason_septic__5_inspection_report_delivery__c45203072c
+  ui_group_id: 22s_mason_septic
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: seller
+    priority: high
+- form: 22S-Mason Septic
+  section: ¶5 Buyer right to attend
+  event: Notice of inspection date/time (if box checked)
+  trigger: Before OSS inspection
+  default_days: null
+  timeline_wording: If Buyer's right to attend is checked, Seller must give 3 days' notice of inspection date/time.
+  notes: ''
+  computation_rule: D
+  fixed_days: 3
+  hierarchy_level: Standalone
+  wbs: '52'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22s_mason_septic__5_buyer_right_to_attend__ebac1d9ca4
+  ui_group_id: 22s_mason_septic
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: unknown
+    source_text: Before OSS inspection
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: unknown
+    priority: normal
+- form: 22S-Mason Septic
+  section: ¶6 Buyer disapproval
+  event: Buyer disapproval of inspection report
+  trigger: After receipt of report
+  default_days: 5
+  timeline_wording: Contingency deemed waived unless Buyer disapproves within ___ days (5 days if blank) after receipt.
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Child
+  wbs: '52.1'
+  parent_wbs: '52'
+  parent_row: 61
+  level: 2
+  rule_id: 22s_mason_septic__6_buyer_disapproval__4bcc4e10da
+  ui_group_id: 22s_mason_septic
+  ui_parent_wbs: '52'
+  ui_level: 2
+  trigger_meta:
+    type: evidence
+    source_text: After receipt of report
+  depends_on_wbs: '52'
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 22S-King Septic
+  section: ¶3(b) O&M report disapproval
+  event: Buyer disapproval of Operation & Maintenance report
+  trigger: After receipt of O&M report
+  default_days: 5
+  timeline_wording: Contingency waived unless Buyer disapproves within ___ days (5 days if blank) after receipt.
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Child
+  wbs: '53.2'
+  parent_wbs: '53'
+  parent_row: 63
+  level: 2
+  rule_id: 22s_king_septic__3_b_o_m_report_disapproval__3492791c7e
+  ui_group_id: 22s_king_septic
+  ui_parent_wbs: '53'
+  ui_level: 2
+  trigger_meta:
+    type: evidence
+    source_text: After receipt of O&M report
+  depends_on_wbs: '53'
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 22S-King Septic
+  section: ¶4 Inspection report delivery
+  event: Seller delivers inspection report
+  trigger: After mutual acceptance (if box checked)
+  default_days: 15
+  timeline_wording: If inspection/pumping contingency selected, Seller must deliver report within ___ days (15 days if blank)
+    after mutual acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Parent
+  wbs: '53'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22s_king_septic__4_inspection_report_delivery__3e701c3801
+  ui_group_id: 22s_king_septic
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance (if box checked)
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: seller
+    priority: high
+- form: 22S-King Septic
+  section: ¶4 Buyer disapproval of inspection report
+  event: Buyer disapproval of OSS inspection report
+  trigger: After receipt of inspection report
+  default_days: 5
+  timeline_wording: Contingency waived unless Buyer disapproves within ___ days (5 days if blank) after receipt.
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Child
+  wbs: '53.1'
+  parent_wbs: '53'
+  parent_row: 63
+  level: 2
+  rule_id: 22s_king_septic__4_buyer_disapproval_of_inspection_report__60f96eb4ca
+  ui_group_id: 22s_king_septic
+  ui_parent_wbs: '53'
+  ui_level: 2
+  trigger_meta:
+    type: evidence
+    source_text: After receipt of inspection report
+  depends_on_wbs: '53'
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 22S-King Septic
+  section: ¶4 Buyer right to attend
+  event: Notice of inspection date/time (if box checked)
+  trigger: Before inspection
+  default_days: null
+  timeline_wording: If Buyer's right to attend is checked, Seller must give 3 days' notice of inspection date/time.
+  notes: ''
+  computation_rule: D
+  fixed_days: 3
+  hierarchy_level: Standalone
+  wbs: '54'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22s_king_septic__4_buyer_right_to_attend__0de83a8897
+  ui_group_id: 22s_king_septic
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: unknown
+    source_text: Before inspection
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: unknown
+    priority: normal
+- form: 22S-Thurston Septic
+  section: ¶3 Maintenance records
+  event: Seller delivers maintenance records
+  trigger: After mutual acceptance
+  default_days: 10
+  timeline_wording: Seller must deliver maintenance records within ___ days (10 days if blank) after mutual acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Parent
+  wbs: '55'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22s_thurston_septic__3_maintenance_records__1c64e2a1cd
+  ui_group_id: 22s_thurston_septic
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: seller
+    priority: high
+- form: 22S-Thurston Septic
+  section: ¶4(c) Inspection report delivery
+  event: Seller delivers inspection report
+  trigger: After mutual acceptance
+  default_days: 20
+  timeline_wording: Seller must provide inspection report within ___ days (20 days if blank) after mutual acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '56'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22s_thurston_septic__4_c_inspection_report_delivery__5010769f38
+  ui_group_id: 22s_thurston_septic
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: seller
+    priority: normal
+- form: 22S-Thurston Septic
+  section: ¶5 Buyer disapproval
+  event: Buyer disapproves inspection report
+  trigger: After receipt of report
+  default_days: 3
+  timeline_wording: Contingency waived unless Buyer disapproves within ___ days (3 days if blank) after receipt.
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Child
+  wbs: '56.1'
+  parent_wbs: '56'
+  parent_row: 68
+  level: 2
+  rule_id: 22s_thurston_septic__5_buyer_disapproval__458d3ed04f
+  ui_group_id: 22s_thurston_septic
+  ui_parent_wbs: '56'
+  ui_level: 2
+  trigger_meta:
+    type: evidence
+    source_text: After receipt of report
+  depends_on_wbs: '56'
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 22S-Skagit Septic
+  section: ¶3 Maintenance records
+  event: Seller delivers maintenance records
+  trigger: After mutual acceptance
+  default_days: 10
+  timeline_wording: Seller must deliver maintenance records within ___ days (10 days if blank) after mutual acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Parent
+  wbs: '57'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22s_skagit_septic__3_maintenance_records__d56427fe35
+  ui_group_id: 22s_skagit_septic
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: seller
+    priority: high
+- form: 22S-Skagit Septic
+  section: ¶5 Inspection report delivery
+  event: Seller delivers inspection report
+  trigger: After mutual acceptance
+  default_days: 10
+  timeline_wording: Seller must provide inspection report within ___ days (10 days if blank) after mutual acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Parent
+  wbs: '58'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22s_skagit_septic__5_inspection_report_delivery__1544c45335
+  ui_group_id: 22s_skagit_septic
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: seller
+    priority: high
+- form: 22S-Skagit Septic
+  section: ¶6 Buyer disapproval
+  event: Buyer disapproves inspection report
+  trigger: After receipt of report
+  default_days: 5
+  timeline_wording: Contingency waived unless Buyer disapproves within ___ days (5 days if blank) after receipt.
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Child
+  wbs: '58.1'
+  parent_wbs: '58'
+  parent_row: 71
+  level: 2
+  rule_id: 22s_skagit_septic__6_buyer_disapproval__6e3cc146f4
+  ui_group_id: 22s_skagit_septic
+  ui_parent_wbs: '58'
+  ui_level: 2
+  trigger_meta:
+    type: evidence
+    source_text: After receipt of report
+  depends_on_wbs: '58'
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 22UU Kitsap Septic
+  section: ¶2 Maintenance records
+  event: Seller delivers maintenance records
+  trigger: After mutual acceptance
+  default_days: 10
+  timeline_wording: Seller must deliver maintenance records within ___ days (10 days if blank) after mutual acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '59'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22uu_kitsap_septic__2_maintenance_records__841fc1278d
+  ui_group_id: 22uu_kitsap_septic
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: seller
+    priority: normal
+- form: 22UU Kitsap Septic
+  section: ¶3(a) Application for evaluation
+  event: Seller submits septic evaluation application
+  trigger: Before Closing
+  default_days: null
+  timeline_wording: Seller must submit application at least 30 days prior to Closing Date.
+  notes: ''
+  computation_rule: D
+  fixed_days: 30
+  hierarchy_level: Standalone
+  wbs: '60'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22uu_kitsap_septic__3_a_application_for_evaluation__972ff18976
+  ui_group_id: 22uu_kitsap_septic
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: unknown
+    source_text: Before Closing
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: seller
+    priority: normal
+- form: 22UU Kitsap Septic
+  section: ¶3(b) Deliver evaluation report
+  event: Seller delivers evaluation report
+  trigger: After receiving report
+  default_days: null
+  timeline_wording: Seller must deliver evaluation report within 2 days of receipt.
+  notes: ''
+  computation_rule: B
+  fixed_days: 2
+  hierarchy_level: Standalone
+  wbs: '61'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22uu_kitsap_septic__3_b_deliver_evaluation_report__c2862fad7a
+  ui_group_id: 22uu_kitsap_septic
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: evidence
+    source_text: After receiving report
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: seller
+    priority: normal
+- form: 22WW Pierce Septic
+  section: ¶2 O&M application
+  event: Seller submits O&M evaluation/application
+  trigger: After mutual acceptance
+  default_days: 10
+  timeline_wording: Seller must submit O&M evaluation and Report application within ___ days (10 days if blank) after mutual
+    acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '62'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22ww_pierce_septic__2_o_m_application__2d98f4738e
+  ui_group_id: 22ww_pierce_septic
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: seller
+    priority: normal
+- form: 22WW Pierce Septic
+  section: ¶3 Deliver report
+  event: Seller delivers report to Buyer
+  trigger: After receiving report
+  default_days: 3
+  timeline_wording: Seller must deliver report within ___ days (3 days if blank) of receipt.
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Standalone
+  wbs: '63'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22ww_pierce_septic__3_deliver_report__7aa9bbbcd3
+  ui_group_id: 22ww_pierce_septic
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: evidence
+    source_text: After receiving report
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: seller
+    priority: normal
+- form: 22WW Pierce Septic
+  section: ¶3 Buyer disapproval
+  event: Buyer disapproves OSS report
+  trigger: After receipt of report
+  default_days: 3
+  timeline_wording: Contingency waived unless Buyer disapproves within ___ days (3 days if blank) after receipt.
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Child
+  wbs: '64.1'
+  parent_wbs: '64'
+  parent_row: 78
+  level: 2
+  rule_id: 22ww_pierce_septic__3_buyer_disapproval__7f2c308e2a
+  ui_group_id: 22ww_pierce_septic
+  ui_parent_wbs: '64'
+  ui_level: 2
+  trigger_meta:
+    type: evidence
+    source_text: After receipt of report
+  depends_on_wbs: '64'
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 22WW Pierce Septic
+  section: ¶4 Seller response to disapproval
+  event: Seller response to Buyer disapproval
+  trigger: After Buyer's notice
+  default_days: 3
+  timeline_wording: Seller must respond within ___ days (3 days if blank) after Buyer's disapproval.
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Sub-child
+  wbs: 64.1.1
+  parent_wbs: '64.1'
+  parent_row: 79
+  level: 3
+  rule_id: 22ww_pierce_septic__4_seller_response_to_disapproval__5fc0fc9311
+  ui_group_id: 22ww_pierce_septic
+  ui_parent_wbs: '64.1'
+  ui_level: 3
+  trigger_meta:
+    type: evidence
+    source_text: After Buyer's notice
+  depends_on_wbs: '64.1'
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: seller
+    priority: normal
+- form: 22WW Pierce Septic
+  section: ¶5 Maintenance records
+  event: Seller delivers maintenance records
+  trigger: After mutual acceptance
+  default_days: 10
+  timeline_wording: Seller must deliver maintenance records within ___ days (10 days if blank) after mutual acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '64'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22ww_pierce_septic__5_maintenance_records__0eac7ff9d1
+  ui_group_id: 22ww_pierce_septic
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: seller
+    priority: normal
+- form: 22UUU Kitsap Water
+  section: ¶4(a) Application
+  event: Seller submits water evaluation application
+  trigger: Before Closing
+  default_days: null
+  timeline_wording: Seller must submit water evaluation application at least 30 days prior to Closing.
+  notes: ''
+  computation_rule: D
+  fixed_days: 30
+  hierarchy_level: Standalone
+  wbs: '65'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22uuu_kitsap_water__4_a_application__f5d9ca0a2c
+  ui_group_id: 22uuu_kitsap_water
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: unknown
+    source_text: Before Closing
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: seller
+    priority: normal
+- form: 22UUU Kitsap Water
+  section: ¶4(a)/(b) Deliver Water System Evaluation Report
+  event: Seller delivers water evaluation report
+  trigger: After receiving report
+  default_days: null
+  timeline_wording: Seller must deliver report within 2 days of receipt.
+  notes: ''
+  computation_rule: B
+  fixed_days: 2
+  hierarchy_level: Standalone
+  wbs: '66'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22uuu_kitsap_water__4_a_b_deliver_water_system_evaluation_report__451fbb9af4
+  ui_group_id: 22uuu_kitsap_water
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: evidence
+    source_text: After receiving report
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: seller
+    priority: normal
+- form: 22R Well
+  section: ¶3 Seller delivers docs
+  event: Seller delivers well documents/maintenance records
+  trigger: After mutual acceptance
+  default_days: 10
+  timeline_wording: Seller must deliver well documents within ___ days (10 days if blank) after mutual acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Parent
+  wbs: '67'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22r_well__3_seller_delivers_docs__98ff980351
+  ui_group_id: 22r_well
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: seller
+    priority: high
+- form: 22R Well
+  section: ¶3 Buyer review of docs
+  event: Buyer review of well documents
+  trigger: After receipt or due date (whichever earlier)
+  default_days: 5
+  timeline_wording: Buyer must disapprove within ___ days (5 days if blank) after receipt or due date, whichever earlier,
+    or contingency satisfied.
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Standalone
+  wbs: '68'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22r_well__3_buyer_review_of_docs__42c375551f
+  ui_group_id: 22r_well
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: evidence
+    source_text: After receipt or due date (whichever earlier)
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 22R Well
+  section: ¶4(a) Water quality
+  event: Buyer water quality contingency
+  trigger: After mutual acceptance
+  default_days: 15
+  timeline_wording: Contingency waived and Seller no repairs unless within ___ days (15 days if blank) Buyer disapproves or
+    requests repairs relating to quality.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '69'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22r_well__4_a_water_quality__8cdd0a8257
+  ui_group_id: 22r_well
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: buyer
+    priority: normal
+- form: 22R Well
+  section: ¶4(b) Water quantity
+  event: Buyer water quantity contingency
+  trigger: After mutual acceptance
+  default_days: 15
+  timeline_wording: Contingency waived and Seller no repairs unless within ___ days (15 days if blank) Buyer disapproves or
+    requests repairs relating to quantity.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Parent
+  wbs: '70'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22r_well__4_b_water_quantity__d84d199034
+  ui_group_id: 22r_well
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: buyer
+    priority: high
+- form: 22R Well
+  section: ¶4(c)(i) Seller response
+  event: Seller response to well repair/modification request
+  trigger: After Buyer request
+  default_days: 3
+  timeline_wording: Seller has ___ days (3 days if blank) to respond to Buyer's repair/modification request.
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Child
+  wbs: '70.1'
+  parent_wbs: '70'
+  parent_row: 86
+  level: 2
+  rule_id: 22r_well__4_c_i_seller_response__c093e7e8c4
+  ui_group_id: 22r_well
+  ui_parent_wbs: '70'
+  ui_level: 2
+  trigger_meta:
+    type: evidence
+    source_text: After Buyer request
+  depends_on_wbs: '70'
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: seller
+    priority: normal
+- form: 22R Well
+  section: ¶4(c)(ii) Buyer reply
+  event: Buyer reply to Seller response / lack of response
+  trigger: After Seller response or expiration of Seller period
+  default_days: 3
+  timeline_wording: Buyer has ___ days (3 days if blank) from earlier of Seller response or end of Seller period to accept,
+    agree on other remedies, or terminate.
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Sub-child
+  wbs: 70.1.1
+  parent_wbs: '70.1'
+  parent_row: 87
+  level: 3
+  rule_id: 22r_well__4_c_ii_buyer_reply__9fa00ed613
+  ui_group_id: 22r_well
+  ui_parent_wbs: '70.1'
+  ui_level: 3
+  trigger_meta:
+    type: evidence
+    source_text: After Seller response or expiration of Seller period
+  depends_on_wbs: '70.1'
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 22VV HO Insurance
+  section: ¶2 Application
+  event: Buyer applies for insurance
+  trigger: After mutual acceptance
+  default_days: 5
+  timeline_wording: Buyer must apply for HO insurance within ___ days (5 days if blank) after mutual acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '72'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22vv_ho_insurance__2_application__fd27784e1c
+  ui_group_id: 22vv_ho_insurance
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: buyer
+    priority: normal
+- form: 22VV HO Insurance
+  section: ¶2 Contingency deemed waived
+  event: Buyer notice if cannot obtain insurance
+  trigger: After mutual acceptance
+  default_days: 15
+  timeline_wording: Contingency deemed waived unless Buyer gives notice within ___ days (15 days if blank) that insurance
+    cannot be obtained on acceptable terms.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '73'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22vv_ho_insurance__2_contingency_deemed_waived__e0e54576eb
+  ui_group_id: 22vv_ho_insurance
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: buyer
+    priority: normal
+- form: 22RA Attorney Review
+  section: ¶1 Buyer attorney review
+  event: Buyer attorney review contingency
+  trigger: After mutual acceptance
+  default_days: 5
+  timeline_wording: Waived unless Buyer gives notice of disapproval/termination within ___ days (5 days if blank) of mutual
+    acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '74'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22ra_attorney_review__1_buyer_attorney_review__fa9df63b10
+  ui_group_id: 22ra_attorney_review
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: buyer
+    priority: normal
+- form: 22RA Attorney Review
+  section: ¶2 Seller attorney review
+  event: Seller attorney review contingency
+  trigger: After mutual acceptance
+  default_days: 5
+  timeline_wording: Waived unless Seller gives notice of disapproval/termination within ___ days (5 days if blank) of mutual
+    acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '75'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22ra_attorney_review__2_seller_attorney_review__e1655ba527
+  ui_group_id: 22ra_attorney_review
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: seller
+    priority: normal
+- form: 22Q Buyer Pending Sale
+  section: ¶4 Failure to close notice
+  event: Buyer notice that pending sale failed to close
+  trigger: After Buyer learns pending sale failed
+  default_days: null
+  timeline_wording: Buyer must notify Seller within 2 days of learning the pending sale failed.
+  notes: ''
+  computation_rule: B
+  fixed_days: 2
+  hierarchy_level: Standalone
+  wbs: '76'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22q_buyer_pending_sale__4_failure_to_close_notice__6b71866a3e
+  ui_group_id: 22q_buyer_pending_sale
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: unknown
+    source_text: After Buyer learns pending sale failed
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 22MH Manufactured Home
+  section: ¶2 Title elimination notice
+  event: Seller notice of title elimination
+  trigger: Before Closing Date
+  default_days: 5
+  timeline_wording: If title elimination selected, Seller must give notice not less than ___ days (5 days if blank) before
+    Closing.
+  notes: ''
+  computation_rule: D
+  hierarchy_level: Standalone
+  wbs: '77'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22mh_manufactured_home__2_title_elimination_notice__094b2901ad
+  ui_group_id: 22mh_manufactured_home
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: unknown
+    source_text: Before Closing Date
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: seller
+    priority: normal
+- form: 22MH Manufactured Home
+  section: ¶3 L&I inspection
+  event: Buyer L&I compliance inspection period
+  trigger: After mutual acceptance
+  default_days: 20
+  timeline_wording: Buyer has ___ days (20 days if blank) from mutual acceptance to inspect manufactured home for L&I compliance
+    and give notice of deficiencies.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '78'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22mh_manufactured_home__3_l_i_inspection__751fcc9818
+  ui_group_id: 22mh_manufactured_home
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: buyer
+    priority: normal
+- form: 22MH Manufactured Home
+  section: ¶3 Cure period
+  event: Seller cure period for L&I deficiencies
+  trigger: After Buyer's notice of deficiencies
+  default_days: 15
+  timeline_wording: Seller has ___ days (15 days if blank) to give notice that deficiencies have been remedied or Agreement
+    terminates and EM refunded.
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Standalone
+  wbs: '79'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22mh_manufactured_home__3_cure_period__a070e8e411
+  ui_group_id: 22mh_manufactured_home
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: evidence
+    source_text: After Buyer's notice of deficiencies
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: seller
+    priority: normal
+- form: 22M/24A Note
+  section: ¶7 Late charge
+  event: Trigger for late charge on installment
+  trigger: After due date of installment
+  default_days: 15
+  timeline_wording: Late charge applies if payment is more than ___ days (15 days if blank) late.
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Standalone
+  wbs: '80'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22m_24a_note__7_late_charge__2996ad1fd5
+  ui_group_id: 22m_24a_note
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: unknown
+    source_text: After due date of installment
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: unknown
+    priority: normal
+- form: 22M/24A Note
+  section: ¶9 Acceleration cure period
+  event: Maker cure period after default notice
+  trigger: After Holder's written notice of default
+  default_days: 30
+  timeline_wording: Holder may accelerate if default not cured within ___ days (30 days if blank) after written notice.
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Standalone
+  wbs: '81'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22m_24a_note__9_acceleration_cure_period__dbc3579adc
+  ui_group_id: 22m_24a_note
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: unknown
+    source_text: After Holder's written notice of default
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: unknown
+    priority: normal
+- form: 22T Title
+  section: ¶1 Buyer review
+  event: Buyer review of preliminary commitment
+  trigger: After receipt of prelim or mutual acceptance (per form)
+  default_days: 5
+  timeline_wording: Buyer must review and object within ___ days (5 days if blank).
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Child
+  wbs: '81.1'
+  parent_wbs: '81'
+  parent_row: 99
+  level: 2
+  rule_id: 22t_title__1_buyer_review__e35722de56
+  ui_group_id: 22t_title
+  ui_parent_wbs: null
+  ui_level: 2
+  trigger_meta:
+    type: evidence
+    source_text: After receipt of prelim or mutual acceptance (per form)
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 22T Title
+  section: ¶1 Seller response
+  event: Seller response to Buyer's title objections
+  trigger: After Buyer's objection notice
+  default_days: 5
+  timeline_wording: Seller must respond within ___ days (5 days if blank).
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Sub-child
+  wbs: 81.1.1
+  parent_wbs: '81.1'
+  level: 3
+  rule_id: 22t_title__1_seller_response__b2d593b43e
+  ui_group_id: 22t_title
+  ui_parent_wbs: '81.1'
+  ui_level: 3
+  trigger_meta:
+    type: evidence
+    source_text: After Buyer's objection notice
+  depends_on_wbs: '81.1'
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: seller
+    priority: normal
+- form: 22T Title
+  section: ¶1 Buyer termination after Seller fails/refuses
+  event: Buyer termination right after Seller doesn't agree to cure
+  trigger: After Seller response or failure to commit to cure
+  default_days: null
+  timeline_wording: Buyer has 3 days to terminate after Seller refuses/fails to agree to cure.
+  notes: ''
+  computation_rule: B
+  fixed_days: 3
+  hierarchy_level: Sub-child
+  wbs: 81.1.1.1
+  parent_wbs: 81.1.1
+  level: 3
+  rule_id: 22t_title__1_buyer_termination_after_seller_fails_refuses__d2d3cde662
+  ui_group_id: 22t_title
+  ui_parent_wbs: 81.1.1
+  ui_level: 3
+  trigger_meta:
+    type: evidence
+    source_text: After Seller response or failure to commit to cure
+  depends_on_wbs: 81.1.1
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 22TS Survey
+  section: ¶1 Survey review
+  event: Buyer disapproval of survey
+  trigger: After mutual acceptance (or receipt of survey per form)
+  default_days: 14
+  timeline_wording: Survey contingency waived unless Buyer disapproves within ___ days (14 days if blank).
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '83'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 22ts_survey__1_survey_review__63062c8793
+  ui_group_id: 22ts_survey
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance (or receipt of survey per form)
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: buyer
+    priority: normal
+- form: 35 Inspection
+  section: ¶3 Initial inspection period
+  event: Buyer inspection / initial response period
+  trigger: After mutual acceptance
+  default_days: 10
+  timeline_wording: Inspection contingency waived unless within ___ days (10 days if blank) Buyer approves, disapproves, requests
+    repairs, or requests additional inspections.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Parent
+  wbs: '84'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 35_inspection__3_initial_inspection_period__ff849b2139
+  ui_group_id: 35_inspection
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: buyer
+    priority: high
+- form: 35 Inspection
+  section: ¶5 Additional inspections
+  event: Buyer time for additional inspections
+  trigger: After Buyer notice of intent to obtain more inspections
+  default_days: 5
+  timeline_wording: Buyer has ___ days (5 days if blank) after giving notice to complete additional inspections; initial period
+    extended accordingly.
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Standalone
+  wbs: '85'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 35_inspection__5_additional_inspections__87d3bf5b91
+  ui_group_id: 35_inspection
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: unknown
+    source_text: After Buyer notice of intent to obtain more inspections
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 35 Inspection
+  section: ¶6(a) Seller response
+  event: Seller response to repair request
+  trigger: After Buyer's repair/modification request
+  default_days: 3
+  timeline_wording: Seller has ___ days (3 days if blank) to respond (agree all, some, none, or counter).
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Child
+  wbs: '85.1'
+  parent_wbs: '85'
+  parent_row: 105
+  level: 2
+  rule_id: 35_inspection__6_a_seller_response__5b73f86381
+  ui_group_id: 35_inspection
+  ui_parent_wbs: '85'
+  ui_level: 2
+  trigger_meta:
+    type: evidence
+    source_text: After Buyer's repair/modification request
+  depends_on_wbs: '85'
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: seller
+    priority: normal
+- form: 35 Inspection
+  section: ¶6(b) Buyer reply
+  event: Buyer reply to Seller response / lack of response
+  trigger: After Seller response or end of Seller response period
+  default_days: 3
+  timeline_wording: Buyer has ___ days (3 days if blank) to accept, agree on other remedies, or terminate.
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Sub-child
+  wbs: 85.1.1
+  parent_wbs: '85.1'
+  parent_row: 106
+  level: 3
+  rule_id: 35_inspection__6_b_buyer_reply__21ecdc1520
+  ui_group_id: 35_inspection
+  ui_parent_wbs: '85.1'
+  ui_level: 3
+  trigger_meta:
+    type: evidence
+    source_text: After Seller response or end of Seller response period
+  depends_on_wbs: '85.1'
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 35 Inspection
+  section: ¶7 Completion of repairs
+  event: Seller completion of agreed repairs
+  trigger: Before Closing Date
+  default_days: 3
+  timeline_wording: Repairs must be completed no fewer than ___ days (3 days if blank) before Closing Date.
+  notes: ''
+  computation_rule: D
+  hierarchy_level: Standalone
+  wbs: '86'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 35_inspection__7_completion_of_repairs__00a2c493be
+  ui_group_id: 35_inspection
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: unknown
+    source_text: Before Closing Date
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: seller
+    priority: normal
+- form: 35R Inspection Response
+  section: General
+  event: Implements Form 35 responses
+  trigger: Per Form 35 deadlines
+  default_days: null
+  timeline_wording: Used to document inspection responses; timelines governed by Form 35.
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Standalone
+  wbs: '87'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 35r_inspection_response__general__552f99d452
+  ui_group_id: 35r_inspection_response
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: unknown
+    source_text: Per Form 35 deadlines
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: unknown
+    priority: normal
+- form: 35N Neighborhood Review
+  section: Neighborhood review paragraph
+  event: Buyer disapproval based on neighborhood review
+  trigger: After mutual acceptance
+  default_days: 3
+  timeline_wording: Neighborhood review contingency deemed satisfied unless Buyer disapproves within ___ days (3 days if blank)
+    of mutual acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '88'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 35n_neighborhood_review__neighborhood_review_paragraph__f1e914cbc1
+  ui_group_id: 35n_neighborhood_review
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: buyer
+    priority: normal
+- form: 35F Feasibility
+  section: ¶1 Feasibility period
+  event: Buyer feasibility contingency period
+  trigger: After mutual acceptance
+  default_days: 20
+  timeline_wording: Buyer must determine suitability and give disapproval by Feasibility Expiration ___ days (20 days if blank)
+    after mutual acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '89'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 35f_feasibility__1_feasibility_period__47c313fdc9
+  ui_group_id: 35f_feasibility
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: buyer
+    priority: normal
+- form: 35F Feasibility
+  section: ¶4 (if box checked) Notice of suitability
+  event: 'Optional: Buyer must give notice of suitability'
+  trigger: On/before Feasibility Expiration
+  default_days: null
+  timeline_wording: If box checked, Agreement terminates and EM refunded unless Buyer gives notice property is suitable on/before
+    Feasibility Expiration.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '90'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 35f_feasibility__4_if_box_checked_notice_of_suitability__3d9831061f
+  ui_group_id: 35f_feasibility
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: unknown
+    source_text: On/before Feasibility Expiration
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: unknown
+    priority: normal
+- form: 23 Manufactured PSA
+  section: Specific Term 7 / EM
+  event: Deliver Earnest Money
+  trigger: After mutual acceptance
+  default_days: 2
+  timeline_wording: EM Delivery Date = 2 days after mutual acceptance if blank.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '91'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 23_manufactured_psa__specific_term_7_em__2956220d35
+  ui_group_id: 23_manufactured_psa
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: unknown
+    priority: normal
+- form: 23 Manufactured PSA
+  section: ST 12 Rules/Regs
+  event: Buyer review of park rules/regulations
+  trigger: After receipt of rules/regs
+  default_days: null
+  timeline_wording: If contingency selected, Buyer must disapprove within stated days; no printed default.
+  notes: ''
+  computation_rule: B
+  hierarchy_level: Standalone
+  wbs: '92'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 23_manufactured_psa__st_12_rules_regs__7f7fee6ce7
+  ui_group_id: 23_manufactured_psa
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: evidence
+    source_text: After receipt of rules/regs
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 23 Manufactured PSA
+  section: ST 13 Lease review
+  event: Lease/Rental Agreement contingency
+  trigger: After mutual acceptance
+  default_days: null
+  timeline_wording: Contingent on Buyer disapproving lease within stated days after mutual acceptance (no printed default).
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '93'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 23_manufactured_psa__st_13_lease_review__06124dafb3
+  ui_group_id: 23_manufactured_psa
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: unknown
+    priority: normal
+- form: 23 Manufactured PSA
+  section: ST 14 Park approval
+  event: Approval of Buyer by park
+  trigger: After mutual acceptance
+  default_days: null
+  timeline_wording: Agreement contingent on park approving Buyer within stated days after mutual acceptance (no printed default).
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '94'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 23_manufactured_psa__st_14_park_approval__75e5d1394f
+  ui_group_id: 23_manufactured_psa
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: unknown
+    priority: normal
+- form: 23 Manufactured PSA
+  section: ST 15 Info Verification
+  event: Information Verification Period
+  trigger: After mutual acceptance
+  default_days: 10
+  timeline_wording: Seller shall deliver to Buyer all documents related to such programs within _____ (10 days if not filled
+    in) after mutual acceptance.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '95'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 23_manufactured_psa__st_15_info_verification__d132817ef5
+  ui_group_id: 23_manufactured_psa
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: unknown
+    priority: normal
+- form: 23 Manufactured PSA
+  section: Walk-through right
+  event: Buyer pre-closing walk-through
+  trigger: Before Closing
+  default_days: 5
+  timeline_wording: Buyer has right to walk-through within 5 days of Closing to verify condition.
+  notes: ''
+  computation_rule: D
+  fixed_days: 5
+  hierarchy_level: Standalone
+  wbs: '96'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 23_manufactured_psa__walk_through_right__b3932b3897
+  ui_group_id: 23_manufactured_psa
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: unknown
+    source_text: Before Closing
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: buyer
+    priority: normal
+- form: 23 Manufactured PSA
+  section: Computation of Time
+  event: Global day-count rule
+  trigger: Varies by clause
+  default_days: null
+  timeline_wording: Days start day after triggering event; ≤5 days exclude weekends/holidays; >5 calendar days with weekend/holiday
+    extension; expires 9:00 p.m.
+  notes: ''
+  computation_rule: A
+  hierarchy_level: Standalone
+  wbs: '97'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 23_manufactured_psa__computation_of_time__6a44ff3800
+  ui_group_id: 23_manufactured_psa
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: unknown
+    source_text: Varies by clause
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: unknown
+    priority: normal
+- form: 23 Manufactured PSA
+  section: Offer expiration default
+  event: Default offer/counteroffer expiration
+  trigger: After offer/counteroffer delivered
+  default_days: 2
+  timeline_wording: If no expiration date stated, offer/counteroffer expires 2 days after delivery.
+  notes: ''
+  computation_rule: B
+  fixed_days: 2
+  hierarchy_level: Standalone
+  wbs: '98'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 23_manufactured_psa__offer_expiration_default__7b7f6e5183
+  ui_group_id: 23_manufactured_psa
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: unknown
+    source_text: After offer/counteroffer delivered
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: only_if_evidenced
+    owner_hint: unknown
+    priority: normal
+- form: 23 Manufactured PSA
+  section: Lead-based paint rescission
+  event: Buyer rescission right if LBP disclosure received post-acceptance
+  trigger: After Buyer receives 22J after mutual acceptance
+  default_days: 3
+  timeline_wording: Buyer may rescind any time up to 3 days after receiving lead-based paint disclosure.
+  notes: ''
+  computation_rule: B
+  fixed_days: 3
+  hierarchy_level: Standalone
+  wbs: '99'
+  parent_wbs: null
+  parent_row: null
+  level: 1
+  rule_id: 23_manufactured_psa__lead_based_paint_rescission__1a7ae9397f
+  ui_group_id: 23_manufactured_psa
+  ui_parent_wbs: null
+  ui_level: 1
+  trigger_meta:
+    type: computed
+    source_text: After Buyer receives 22J after mutual acceptance
+  depends_on_wbs: null
+  task_policy:
+    create_task_when: always
+    owner_hint: buyer
+    priority: normal
+meta:
+  version: hierarchy_v2
+  notes: Added ui grouping + dependency + task policies; filled missing hierarchy for previously unmatched rows.

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+  </head>
+  <body>
+    <p>Congrats on taking the next step with <%= @address %>!</p>
+    <p>I wanted to reach out with a quick summary of what's ahead.</p>
+
+    <h3>KEY DETAILS</h3>
+    <table>
+      <tr>
+        <td><strong>Property</strong></td>
+        <td>|</td>
+        <td><%= @address %></td>
+      </tr>
+      <% if @closing_date.present? %>
+      <tr>
+        <td><strong>Closing Date</strong></td>
+        <td>|</td>
+        <td><%= @closing_date %></td>
+      </tr>
+      <% end %>
+    </table>
+
+    <h3>IMPORTANT DATES</h3>
+    <p>
+      <% if @closing_date.present? %><strong>Closing</strong> - <%= @closing_date %><br><% end %>
+      <% if @earnest_money_due_date.present? %><strong>Earnest Money Due</strong> - <%= @earnest_money_due_date %><br><% end %>
+      <% if @inspection_due_date.present? %><strong>Inspection Due</strong> - <%= @inspection_due_date %><% end %>
+    </p>
+
+    <h3>NEXT STEPS</h3>
+    <p>If you have any questions along the way, don't hesitate to reach out. I'm here to help make this process as smooth as possible.</p>
+
+    <p>Best,<br><%= @agent_name %></p>
+    <hr>
+    <p><small>Sent via Subi by <%= @user.email %></small></p>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+Contingency,Form Reference,Timeframe (Days),Start Trigger,Calculated Deadline,Notes
+Earnest Money Deposit,Form 21 § Earnest Money,5 days,Mutual Acceptance,8/20/2024,Buyer to deliver EMD to escrow
+Information Verification ,Form 21 ,10 Days,Mutual Acceptance,8/23/2024,
+Evidence of Funds,Form 22EF,3 Days,Mutual Acceptance,8/18/2024,
+Homeowners Association Review,Form 22D,10 Days,Mutual Acceptance,8/23/2024,Seller to provide HOA Docs
+Buyer to give disapproval-Child,Form 22D,5 Days,Reciept of Docs,,
+Title Review,Form 22T,5 days,Receipt of Preliminary Title,,Buyer review of title commitment
+Inspection Period,Form 35,10 days,Mutual Acceptance,8/23/2024,Includes inspection & repair request
+Inspection Response- Child,Form 35R,3 days,Receipt of Inspection Response,,Buyer response window
+Homeowners Insurance,Form 22vv,5 days,Mutual Acceptance,8/20/2024,Buyer to make application
+Insurance Approval,Form 22VV,15 days,Mutual Acceptance,8/28/2024,Homeowner insurance contingency Waived
+Closing Date,Form 21,N/A,Per Contract,9/5/2024,Scheduled closing

@@ -1,0 +1,10 @@
+json.id cadet_template.id
+json.name cadet_template.name
+json.sourceUrl cadet_template.source_url
+json.sourceTapeId cadet_template.source_tape_id
+json.subiTransactionId cadet_template.subi_transaction_id
+json.actions cadet_template.actions
+json.schemaFields cadet_template.schema_fields
+json.latestValues cadet_template.latest_values
+json.createdAt cadet_template.created_at
+json.updatedAt cadet_template.updated_at

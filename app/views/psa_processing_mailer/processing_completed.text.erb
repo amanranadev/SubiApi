@@ -1,0 +1,18 @@
+Hi <%= @user.name || @user.email.split('@').first %>,
+
+File Processing Completed
+
+Great news! Your file has been successfully processed. All information has been extracted and your document is ready to review.
+
+Document Information:
+- Filename: <%= @filename %>
+- Status: COMPLETED
+
+Your file has been analyzed and all relevant information has been extracted, including transaction details, dates, forms, and contact information. You can now review the extracted data and use it to manage your transaction.
+
+If you have any questions or need assistance, please contact our support team at hello@oksubi.com.
+
+---
+This is an automated message from SUBI. Please do not reply to this email.
+&copy; <%= Date.current.year %> SUBI. All rights reserved.
+

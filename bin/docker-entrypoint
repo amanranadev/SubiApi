@@ -1,0 +1,31 @@
+#!/bin/bash
+set -e
+
+# Install gems if they're missing
+if ! bundle check; then
+  echo "Installing gems..."
+  bundle install
+fi
+
+# Clean up stale PID files that might prevent server startup
+if [ -f /rails/tmp/pids/server.pid ]; then
+  echo "Removing stale server PID file..."
+  rm -f /rails/tmp/pids/server.pid
+fi
+
+# Migration logic - only run migrations if explicitly requested
+if [[ "$RUN_DB_MIGRATE" == "true" ]]; then
+  echo "Running database migrations (RUN_DB_MIGRATE=true)..."
+  bundle exec rails db:migrate
+elif [[ "$SKIP_DB_MIGRATE" == "true" ]]; then
+  echo "Skipping database migrations (SKIP_DB_MIGRATE=true)"
+elif [[ "$1" == "sidekiq"* ]] || [[ "$1" == "bundle"*"sidekiq"* ]]; then
+  echo "Running in worker mode - skipping database migrations"
+  echo "Workers connect to the same database as the main application"
+else
+  # For all other services, skip migrations by default
+  echo "Skipping database migrations (default behavior)"
+fi
+
+# Then exec the container's main process (what's set as CMD in the Dockerfile)
+exec "$@"

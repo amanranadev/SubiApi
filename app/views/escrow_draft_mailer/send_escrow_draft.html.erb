@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+  </head>
+  <body>
+    <p>Hello Team!</p>
+    <p>We are Mutual on <%= @transaction.address %>! Can you please get escrow started? I have included all parties in this email to ensure clear communication throughout this transaction and below are the highlights.</p>
+    <p>If there is anything you need, please do not hesitate to let me know. The mutual contract is attached for your records.</p>
+    <h3>KEY DETAILS</h3>
+    <table>
+      <% if @purchase_price.present? %>
+      <tr>
+        <td><strong>Purchase Price</strong></td>
+        <td>|</td>
+        <td><%= @purchase_price %></td>
+      </tr>
+      <% end %>
+      <% if @financing_type.present? %>
+      <tr>
+        <td><strong>Financing Type</strong></td>
+        <td>|</td>
+        <td><%= @financing_type %></td>
+      </tr>
+      <% end %>
+      <% if @down_payment.present? %>
+      <tr>
+        <td><strong>Down Payment</strong></td>
+        <td>|</td>
+        <td><%= @down_payment %></td>
+      </tr>
+      <% end %>
+      <% if @credit_to_buyer.present? %>
+      <tr>
+        <td><strong>Credit to Buyer</strong></td>
+        <td>|</td>
+        <td><%= @credit_to_buyer %></td>
+      </tr>
+      <% end %>
+      <% if @mls_number.present? %>
+      <tr>
+        <td><strong>MLS Number</strong></td>
+        <td>|</td>
+        <td><%= @mls_number %></td>
+      </tr>
+      <% end %>
+      <% if @tax_parcel_id.present? %>
+      <tr>
+        <td><strong>Tax Parcel ID</strong></td>
+        <td>|</td>
+        <td><%= @tax_parcel_id %></td>
+      </tr>
+      <% end %>
+      <% if @escrow_order_number.present? %>
+      <tr>
+        <td><strong>Escrow Order #</strong></td>
+        <td>|</td>
+        <td><%= @escrow_order_number %></td>
+      </tr>
+      <% end %>
+    </table>
+    <h3>IMPORTANT DATES</h3>
+    <p>
+      <% if @mutual_acceptance_date.present? %><strong>Mutual Acceptance</strong> - <%= @mutual_acceptance_date %><br><% end %>
+      <% if @earnest_money_due_date.present? %><strong>Earnest Money Due</strong> - <%= @earnest_money_due_date %><br><% end %>
+      <% if @home_inspection_due_date.present? %><strong>Home Inspection Due</strong> - <%= @home_inspection_due_date %><br><% end %>
+      <% if @closing_date.present? %><strong>Closing</strong> - <%= @closing_date %><% end %>
+    </p>
+    <h3>CONTACTS</h3>
+    <p>
+      <% if @lender_info.present? %><strong>Lender:</strong> <%= @lender_info %><br><% end %>
+      <% if @escrow_agent_info.present? %><strong>Escrow Agent:</strong> <%= @escrow_agent_info %><br><% end %>
+      <% if @buyers_info.present? %><strong>Buyer(s):</strong> <%= @buyers_info %><br><% end %>
+      <% if @sellers_info.present? %><strong>Seller(s):</strong> <%= @sellers_info %><br><% end %>
+      <% if @buyers_agent_info.present? %><strong>Buyer's Agent:</strong> <%= @buyers_agent_info %><br><% end %>
+      <% if @listing_agent_info.present? %><strong>Listing Agent:</strong> <%= @listing_agent_info %><br><% end %>
+      <% if @tc_info.present? %><strong>TC:</strong> <%= @tc_info %><% end %>
+    </p>
+    <h3>KINDLY CONFIRM RECEIPT</h3>
+    <p>Thank you so much. I look forward to working with everyone. Have a fantastic day.</p>
+    <hr>
+    <p><small>Sent via Subi by <%= @user.email %></small></p>
+  </body>
+</html>

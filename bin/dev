@@ -1,0 +1,27 @@
+#!/usr/bin/env ruby
+
+# Find foreman in PATH
+def which(cmd)
+  exts = ENV['PATHEXT'] ? ENV['PATHEXT'].split(';') : ['']
+  ENV['PATH'].split(File::PATH_SEPARATOR).each do |path|
+    exts.each do |ext|
+      exe = File.join(path, "#{cmd}#{ext}")
+      return exe if File.executable?(exe) && !File.directory?(exe)
+    end
+  end
+  nil
+end
+
+# Check if foreman is installed
+if which('foreman')
+  exec "foreman start -f Procfile.dev"
+else
+  # If foreman is not installed, suggest installing it
+  puts "Foreman is not installed. Please install it with:"
+  puts "  gem install foreman"
+  puts "Or add it to your Gemfile and run bundle install."
+  puts "Alternatively, you can run the processes manually:"
+  puts "  bin/rails server -p 3000"
+  puts "  bundle exec sidekiq"
+  exit 1
+end

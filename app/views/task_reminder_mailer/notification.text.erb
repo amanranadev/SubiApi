@@ -1,0 +1,33 @@
+Hi <%= @user.name || @user.email.split('@').first %>,
+
+📅 TASK REMINDER - <%= @days_until_due == 1 ? 'DUE TOMORROW' : "DUE IN #{@days_until_due} DAYS" %>
+
+You have a task coming up that requires your attention.
+<% if @days_until_due == 1 %>
+This task is due tomorrow, so please make sure to complete it on time.
+<% else %>
+This task is due soon, so you may want to start working on it.
+<% end %>
+
+TASK DETAILS:
+Task Name: <%= @task.name %>
+Transaction: <%= @transaction.address %>
+Due Date: <%= @task.due_date.strftime("%B %d, %Y") %>
+<% if @task.description.present? %>Description: <%= @task.description %><% end %>
+Status: <%= @days_until_due == 1 ? 'DUE TOMORROW' : 'UPCOMING' %>
+
+TAKE ACTION:
+View Task: <%= "#{ENV['FRONTEND_URL']}/transactions/#{@transaction.id}/tasks/#{@task.id}" %>
+View Transaction: <%= "#{ENV['FRONTEND_URL']}/transactions/#{@transaction.id}" %>
+
+<% if @days_until_due == 1 %>
+This task is due tomorrow. Please review it and take the necessary action to ensure it's completed on time.
+<% else %>
+This task is coming up soon. Consider reviewing it and planning your approach to ensure timely completion.
+<% end %>
+
+If you have any questions or need assistance, please don't hesitate to contact our support team at hello@oksubi.com.
+
+---
+This is an automated message from SUBI. Please do not reply to this email.
+© <%= Date.current.year %> SUBI. All rights reserved.

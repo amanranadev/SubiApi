@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 2px solid #f0f0f0;
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #4F46E5;
+    }
+    .content {
+      padding: 40px 20px;
+    }
+    .greeting {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+    .message {
+      font-size: 16px;
+      margin-bottom: 30px;
+      color: #555;
+    }
+    .reminder-box {
+      background-color: <%= @days_until_due == 1 ? '#fef3c7' : '#eff6ff' %>;
+      border: 1px solid <%= @days_until_due == 1 ? '#f59e0b' : '#3b82f6' %>;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 30px 0;
+    }
+    .reminder-title {
+      color: <%= @days_until_due == 1 ? '#d97706' : '#1d4ed8' %>;
+      font-weight: 600;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    .task-details {
+      background-color: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 30px 0;
+    }
+    .task-title {
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: #374151;
+    }
+    .task-info {
+      margin-bottom: 8px;
+      color: #6b7280;
+    }
+    .task-info strong {
+      color: #374151;
+    }
+    .button-container {
+      text-align: center;
+      margin: 40px 0;
+    }
+    .primary-button {
+      display: inline-block;
+      padding: 14px 32px;
+      background-color: #4F46E5;
+      color: #ffffff !important;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 16px;
+      border: none;
+    }
+    .primary-button:hover {
+      color: #ffffff !important;
+    }
+    .secondary-button {
+      display: inline-block;
+      padding: 14px 32px;
+      background-color: #6b7280;
+      color: #ffffff !important;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 16px;
+      border: none;
+      margin-left: 10px;
+    }
+    .secondary-button:hover {
+      color: #ffffff !important;
+    }
+    .footer {
+      text-align: center;
+      padding: 30px 0;
+      font-size: 14px;
+      color: #9ca3af;
+      border-top: 1px solid #f0f0f0;
+    }
+    .days-until-due {
+      font-size: 24px;
+      font-weight: bold;
+      color: <%= @days_until_due == 1 ? '#d97706' : '#1d4ed8' %>;
+      margin: 10px 0;
+    }
+    .urgency-indicator {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background-color: <%= @days_until_due == 1 ? '#fef3c7' : '#eff6ff' %>;
+      color: <%= @days_until_due == 1 ? '#d97706' : '#1d4ed8' %>;
+      border: 1px solid <%= @days_until_due == 1 ? '#f59e0b' : '#3b82f6' %>;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">SUBI</div>
+    </div>
+    
+    <div class="content">
+      <p class="greeting">Hi <%= @user.name || @user.email.split('@').first %>,</p>
+      
+      <div class="reminder-box">
+        <div class="reminder-title">
+          📅 Task Reminder
+          <span class="urgency-indicator">
+            <%= @days_until_due == 1 ? 'High Priority' : 'Upcoming' %>
+          </span>
+        </div>
+        <div class="days-until-due">
+          <%= @days_until_due == 1 ? 'Due Tomorrow' : "Due in #{@days_until_due} Days" %>
+        </div>
+        <p class="message">
+          You have a task coming up that requires your attention.
+          <% if @days_until_due == 1 %>
+            This task is due tomorrow, so please make sure to complete it on time.
+          <% else %>
+            This task is due soon, so you may want to start working on it.
+          <% end %>
+        </p>
+      </div>
+      
+      <div class="task-details">
+        <div class="task-title">Task Details</div>
+        <div class="task-info">
+          <strong>Task Name:</strong> <%= @task.name %>
+        </div>
+        <div class="task-info">
+          <strong>Transaction:</strong> <%= @transaction.address %>
+        </div>
+        <div class="task-info">
+          <strong>Due Date:</strong> <%= @task.due_date.strftime("%B %d, %Y") %>
+        </div>
+        <% if @task.description.present? %>
+        <div class="task-info">
+          <strong>Description:</strong> <%= @task.description %>
+        </div>
+        <% end %>
+        <div class="task-info">
+          <strong>Status:</strong> 
+          <span style="color: <%= @days_until_due == 1 ? '#d97706' : '#1d4ed8' %>; font-weight: 600;">
+            <%= @days_until_due == 1 ? 'DUE TOMORROW' : 'UPCOMING' %>
+          </span>
+        </div>
+      </div>
+      
+      <div class="button-container">
+        <%= link_to 'View Task', "#{ENV['FRONTEND_URL']}/transactions/#{@transaction.id}/tasks/#{@task.id}", class: 'primary-button' %>
+        <%= link_to 'View Transaction', "#{ENV['FRONTEND_URL']}/transactions/#{@transaction.id}", class: 'secondary-button' %>
+      </div>
+      
+      <p class="message">
+        <% if @days_until_due == 1 %>
+          This task is due tomorrow. Please review it and take the necessary action to ensure it's completed on time.
+        <% else %>
+          This task is coming up soon. Consider reviewing it and planning your approach to ensure timely completion.
+        <% end %>
+      </p>
+      
+      <p class="message">
+        If you have any questions or need assistance, please don't hesitate to contact our support team at <a href="mailto:hello@oksubi.com" style="color: #4F46E5;">hello@oksubi.com</a>.
+      </p>
+    </div>
+    
+    <div class="footer">
+      <p>This is an automated message from SUBI. Please do not reply to this email.</p>
+      <p>&copy; <%= Date.current.year %> SUBI. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>

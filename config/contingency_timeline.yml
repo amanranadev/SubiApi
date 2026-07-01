@@ -1,0 +1,1090 @@
+contingency_timeline:
+  - form: "21 Residential PSA"
+    section: "Specific Term 7 / Earnest Money"
+    event: "Deliver Earnest Money"
+    trigger: "After mutual acceptance"
+    default_days: 2
+    timeline_wording: "Earnest Money Delivery Date = 2 days after mutual acceptance if left blank."
+    notes: "Uses Form 21 computation of time."
+    computation_rule: "A"
+  
+  - form: "21 Residential PSA"
+    section: "¶23 FIRPTA"
+    event: "Seller delivers FIRPTA certification or exemption docs"
+    trigger: "After mutual acceptance"
+    default_days: 10
+    timeline_wording: "Seller must deliver required FIRPTA documentation within 10 days after mutual acceptance."
+    notes: "Buyer may give Right to Terminate Notice; Seller then has 3 days to cure."
+    computation_rule: "A"
+  
+  - form: "21 Residential PSA"
+    section: "¶23 FIRPTA Right to Terminate"
+    event: "Seller cure period after Right to Terminate Notice"
+    trigger: "After Buyer's Right to Terminate Notice"
+    default_days: null
+    timeline_wording: "Seller has 3 days after Right to Terminate Notice to deliver FIRPTA docs."
+    notes: "If not delivered, Buyer may terminate."
+    computation_rule: "B"
+    fixed_days: 3
+  
+  - form: "21 Residential PSA"
+    section: "15. Information Verification Period"
+    event: "Buyer to verify all information provided"
+    trigger: "After Mutual acceptance"
+    default_days: 10
+    timeline_wording: "Unless satisfied/waived, Buyer shall have the time period set forth in Specific Term No. 15 (10 days after mutual acceptance if not filled in) to verify all information provided from Seller or Listing Brokerage Firm related to the Property."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "21 Residential PSA"
+    section: "Computation of Time"
+    event: "Global day-count rule"
+    trigger: "Varies by clause"
+    default_days: null
+    timeline_wording: "Periods start day after triggering event. ≤5 days exclude weekends/legal holidays (except possession). >5 days are calendar days; if last day is weekend/holiday, extend to next business/recording day."
+    notes: "Apply to all PSA/addenda unless addendum overrides."
+    computation_rule: "A"
+  
+  - form: "22A Financing"
+    section: "¶1(a) Loan Application"
+    event: "Buyer to apply for loan and pay fee"
+    trigger: "After mutual acceptance"
+    default_days: 5
+    timeline_wording: "Buyer must apply for loan and pay fee within ___ days (5 days if blank) after mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22A Financing"
+    section: "¶2(a)(i) Seller may give Notice to Perform"
+    event: "Earliest date Seller can send Notice to Perform"
+    trigger: "After mutual acceptance"
+    default_days: 21
+    timeline_wording: "Seller may give Notice to Perform any time ___ days (21 days if blank) after mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22A Financing"
+    section: "¶2(a)(i)-(ii) Seller termination after Notice to Perform"
+    event: "Seller may terminate if Buyer doesn't waive financing"
+    trigger: "After Notice to Perform delivered"
+    default_days: null
+    timeline_wording: "Seller may give Notice of Termination any time 3 days after delivery of Notice to Perform if Buyer hasn't waived financing contingency."
+    notes: "Fixed 3-day window."
+    computation_rule: "B"
+    fixed_days: 3
+  
+  - form: "22A Financing"
+    section: "¶2(b)(i) Automatic waiver"
+    event: "Financing contingency deemed waived"
+    trigger: "After mutual acceptance"
+    default_days: 21
+    timeline_wording: "Financing contingency deemed waived unless within ___ days (21 days if blank) after mutual acceptance Buyer gives notice of termination."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22A Financing"
+    section: "¶5(a) Low appraisal notice"
+    event: "Buyer notice of low appraisal / work orders"
+    trigger: "After Buyer receives appraisal"
+    default_days: null
+    timeline_wording: "Buyer has 3 days after receipt of appraisal to notify Seller of low value or appraisal work orders."
+    notes: "Fixed 3 days."
+    computation_rule: "B"
+    fixed_days: 3
+  
+  - form: "22A Financing"
+    section: "¶5(b)(i) Seller response to low appraisal"
+    event: "Seller responds to Buyer's low appraisal notice"
+    trigger: "After Buyer's low appraisal notice"
+    default_days: null
+    timeline_wording: "Seller has 10 days after receiving Buyer's notice to respond (reconsideration, reduce price, proposal, or reject)."
+    notes: ""
+    computation_rule: "B"
+    fixed_days: 10
+  
+  - form: "22A Financing"
+    section: "¶5(b)(ii) Buyer reply after rejection/expiration"
+    event: "Buyer's reply to Seller rejection / no response"
+    trigger: "After Seller rejection or expiration of 10-day period"
+    default_days: null
+    timeline_wording: "Buyer has 3 days from earlier of Seller rejection or expiration of Seller's response period to terminate or waive."
+    notes: ""
+    computation_rule: "B"
+    fixed_days: 3
+  
+  - form: "22A Financing"
+    section: "¶5(b)(iii) Buyer reply to Seller proposal"
+    event: "Buyer's reply when Seller proposes price change"
+    trigger: "After Seller proposal"
+    default_days: null
+    timeline_wording: "Buyer has 3 days after Seller's proposal to terminate, waive, or accept proposal."
+    notes: ""
+    computation_rule: "B"
+    fixed_days: 3
+  
+  - form: "22A Financing"
+    section: "¶5(c) Appraisal work orders"
+    event: "Buyer notice re appraisal work orders"
+    trigger: "After receipt of appraisal with work orders"
+    default_days: null
+    timeline_wording: "Buyer has 3 days after receiving appraisal with work orders to require Seller to complete or waive completion."
+    notes: ""
+    computation_rule: "B"
+    fixed_days: 3
+  
+  - form: "22A Financing"
+    section: "¶6(b) Automatic extension of Closing"
+    event: "Automatic extension if lender not ready"
+    trigger: "On Closing Date"
+    default_days: null
+    timeline_wording: "If lender unable to close for reasons not Buyer's fault, Closing Date automatically extended up to 4 days."
+    notes: "Fixed max 4-day extension."
+    computation_rule: "B"
+    fixed_days: 4
+  
+  - form: "22AA Appraisal"
+    section: "Low Appraisal notice deadline"
+    event: "Buyer notice of Low Appraisal"
+    trigger: "After mutual acceptance"
+    default_days: 20
+    timeline_wording: "Buyer must give notice of Low Appraisal within ___ days (20 days if blank) after mutual acceptance or contingency deemed satisfied."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22AA Appraisal"
+    section: "Seller response to Low Appraisal"
+    event: "Seller responds to Buyer's Low Appraisal notice"
+    trigger: "After Buyer's notice"
+    default_days: null
+    timeline_wording: "Seller has 10 days after receiving Buyer's notice to respond (reconsideration, reduce price, proposal, or reject)."
+    notes: ""
+    computation_rule: "B"
+    fixed_days: 10
+  
+  - form: "22AA Appraisal"
+    section: "Buyer reply"
+    event: "Buyer reply after Seller response / expiration"
+    trigger: "After Seller response or expiration of 10-day period"
+    default_days: null
+    timeline_wording: "Buyer has 3 days from earlier of Seller rejection or expiration of Seller's response period to terminate or waive."
+    notes: ""
+    computation_rule: "B"
+    fixed_days: 3
+  
+  - form: "22AD Increased Down Payment"
+    section: "All notice paragraphs"
+    event: "Buyer/Seller response to increased down payment notice"
+    trigger: "After delivery of counterpart notice"
+    default_days: 3
+    timeline_wording: "Unless otherwise filled, each response period is ___ days (3 days if blank)."
+    notes: "Most timelines on 22AD default to 3 days."
+    computation_rule: "B"
+  
+  - form: "22AC Loan/Lender Change"
+    section: "Buyer application period"
+    event: "Buyer to apply with new lender/loan"
+    trigger: "After Seller consent to change"
+    default_days: 3
+    timeline_wording: "Buyer must apply for new loan within ___ days (3 days if blank) after Seller consents."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "22FSBO FSBO"
+    section: "Foreclosure disclosure paragraph"
+    event: "Buyer termination after foreclosure notice"
+    trigger: "After Seller's notice property is scheduled for foreclosure sale"
+    default_days: 5
+    timeline_wording: "Buyer may terminate within 5 days after receipt of Seller's foreclosure notice."
+    notes: ""
+    computation_rule: "B"
+    fixed_days: 5
+  
+  - form: "22J Lead (Sale)"
+    section: "Inspection period"
+    event: "Buyer's lead-based paint inspection period"
+    trigger: "After mutual acceptance / delivery of signed disclosure"
+    default_days: 10
+    timeline_wording: "Buyer has ___ days (10 days if blank) to conduct risk assessment/inspection for lead-based paint hazards."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22K Utilities"
+    section: "Term A / ¶1 agreement period"
+    event: "Buyer and Seller to agree re utilities"
+    trigger: "After mutual acceptance"
+    default_days: 5
+    timeline_wording: "Seller shall provide the Listing Broker or Buyer Broker with the names and addresses of all utility providers having lien rights affecting the Property"
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22L Lease Review"
+    section: "¶1 Seller give records period"
+    event: "Buyer to review leases and related Materials"
+    trigger: "After receipt of Materials"
+    default_days: 10
+    timeline_wording: "Seller shall make available to Buyer, as soon as practical, but no later than _______ days (10 days if not filled in) after mutual acceptance"
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22L Lease Review"
+    section: "¶2(a) Buyer review period"
+    event: "Seller election to cure / adjust price after disapproval"
+    trigger: "After Buyer's disapproval or termination notice"
+    default_days: 5
+    timeline_wording: "If Buyer does not give notice of disapproval within __________ days (5 days if not filled in) of receipt of the above documents or the date that the above documents are due, then this lease review contingency shall conclusively be deemed satisfied (waived)."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "22LA Land/Acreage"
+    section: "Survey contingency"
+    event: "Buyer obtain and review survey"
+    trigger: "After mutual acceptance / receipt of survey"
+    default_days: 20
+    timeline_wording: "Buyer has ___ days (10 days if blank) to obtain/review survey and give disapproval notice."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22LA Land/Acreage"
+    section: "CRP Program/ Crops/land review"
+    event: "Seller delievers  all docuements"
+    trigger: "After mutual acceptance"
+    default_days: 10
+    timeline_wording: "Seller shall deliver to Buyer all documents related to such programs within _____ (10 days if not filled in) after mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22D Optional Clauses"
+    section: "¶7 Leased Property – Seller delivery"
+    event: "Seller delivers leases for leased items"
+    trigger: "After mutual acceptance"
+    default_days: 5
+    timeline_wording: "If selected, Seller must provide leases for leased items within ___ days (5 days if blank) after mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22D Optional Clauses"
+    section: "¶7 Leased Property – Buyer review"
+    event: "Buyer review of leased-item leases"
+    trigger: "After receipt or due date (whichever earlier)"
+    default_days: 5
+    timeline_wording: "Lease review contingency waived unless Buyer disapproves within ___ days (5 days if blank) after receipt or due date, whichever is earlier."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "22D Optional Clauses"
+    section: "¶8 HOA – Seller delivery"
+    event: "Seller delivers HOA docs"
+    trigger: "After mutual acceptance"
+    default_days: 10
+    timeline_wording: "If selected, Seller must provide specified HOA docs within ___ days (10 days if blank) after mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22D Optional Clauses"
+    section: "¶8 HOA – Buyer review"
+    event: "Buyer review of HOA docs"
+    trigger: "After receipt or due date (whichever earlier)"
+    default_days: 5
+    timeline_wording: "HOA review contingency waived unless Buyer disapproves within ___ days (5 days if blank) after receipt or due date."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "22B Buyer's Sale Contingency"
+    section: "¶1 Contingency Period"
+    event: "Buyer must sell Buyer's Property or waive"
+    trigger: "After mutual acceptance"
+    default_days: 45
+    timeline_wording: "Buyer's Property must be sold on or before stated date (45 days after mutual acceptance if blank)."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22B Buyer's Sale Contingency"
+    section: "¶1(a) Listing"
+    event: "Buyer lists Buyer's Property on MLS"
+    trigger: "After mutual acceptance"
+    default_days: 5
+    timeline_wording: "Buyer must list Property within ___ days (5 days if blank) after mutual acceptance."
+    notes: "If not done, contingency and other conditions are deemed waived."
+    computation_rule: "A"
+  
+  - form: "22B Buyer's Sale Contingency"
+    section: "¶3 Loan application timing"
+    event: "Loan application when Form 22A is used"
+    trigger: "After mutual acceptance or after contingency satisfied"
+    default_days: 5
+    timeline_wording: "Buyer must apply for loan within ___ days (5 days if blank) after mutual acceptance or after satisfying this contingency (depending on checked box)."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22B Buyer's Sale Contingency"
+    section: "¶4 Bump Period"
+    event: "Buyer's time to waive/satisfy after bump"
+    trigger: "After Seller bump notice"
+    default_days: 5
+    timeline_wording: "Buyer has ___ days (5 days if blank) or until Contingency Period expires, whichever is earlier, to waive/satisfy."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "22B Buyer's Sale Contingency"
+    section: "¶5 Notice of sale / closing offset"
+    event: "Notice Buyer's Property is sold & closing offset"
+    trigger: "After Buyer enters contract and then closes"
+    default_days: null
+    timeline_wording: "Buyer must notify within 2 days of entering sale contract; closing of subject Property occurs 3 days after closing of Buyer's Property."
+    notes: ""
+    computation_rule: "B"
+    fixed_days: 2
+  
+  - form: "22B Buyer's Sale Contingency"
+    section: "¶6 Failure to close"
+    event: "Notice that Buyer's Property sale failed"
+    trigger: "After Buyer learns sale failed"
+    default_days: null
+    timeline_wording: "Buyer must notify Seller within 2 days of learning Buyer's Property sale failed."
+    notes: ""
+    computation_rule: "B"
+    fixed_days: 2
+  
+  - form: "22C Seller Financing"
+    section: "¶1(B) DFI waiver/exemption – Seller notice"
+    event: "Seller notice of DFI waiver or exemption"
+    trigger: "After mutual acceptance"
+    default_days: 5
+    timeline_wording: "Seller must obtain waiver or identify exemption and notify Buyer within ___ days (5 days if blank) after mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22C Seller Financing"
+    section: "¶1(B) Seller right to terminate"
+    event: "Seller termination if waiver not granted"
+    trigger: "After mutual acceptance"
+    default_days: 5
+    timeline_wording: "If Seller not exempt and DFI does not grant waiver, Seller may terminate within ___ days (5 days if blank) of mutual acceptance, if Seller applied in good faith."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22C Seller Financing"
+    section: "¶1(E) Attorney review contingency"
+    event: "Buyer/Seller counsel review period"
+    trigger: "After mutual acceptance"
+    default_days: 5
+    timeline_wording: "Unless a party gives written disapproval within ___ days (5 days if blank) after mutual acceptance, attorney review contingency is deemed satisfied."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22C Seller Financing"
+    section: "¶1(E) Counsel approval of modified terms"
+    event: "Counsel approval if terms differ from LPB forms"
+    trigger: "After mutual acceptance"
+    default_days: 10
+    timeline_wording: "If modified seller-financing terms, parties must obtain counsel approval within ___ days (10 days if blank) after mutual acceptance or Agreement terminates."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22C Seller Financing"
+    section: "¶3(B) Consent of underlying lender"
+    event: "Obtain consent of existing lienholder"
+    trigger: "After mutual acceptance"
+    default_days: 15
+    timeline_wording: "If required, written consent of holder must be obtained within ___ days (15 days if blank) after mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22C Seller Financing"
+    section: "¶3(D)(iv) Buyer review of assumed loan"
+    event: "Buyer review period for assumed loan"
+    trigger: "After mutual acceptance"
+    default_days: 5
+    timeline_wording: "If box checked, Buyer must disapprove within ___ days (5 days if blank) or contingency deemed satisfied."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22C Seller Financing"
+    section: "¶3(D)(v) Seller review of assumed loan"
+    event: "Seller review period for assumed loan"
+    trigger: "After mutual acceptance"
+    default_days: 5
+    timeline_wording: "If box checked, Seller must disapprove within ___ days (5 days if blank) or contingency deemed satisfied."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22E FIRPTA Certification"
+    section: "General"
+    event: "Implements FIRPTA certification delivery"
+    trigger: "Per PSA ¶23"
+    default_days: null
+    timeline_wording: "Used to document FIRPTA status; timelines are in Form 21, not on 22E itself."
+    notes: "Use matching addendum for day-count."
+    computation_rule: "A"
+  
+  - form: "22FM Force Majeure"
+    section: "Force Majeure extension"
+    event: "Extension of contingency periods and closing"
+    trigger: "Upon qualifying Force Majeure event"
+    default_days: 10
+    timeline_wording: "Contingency periods and Closing Date extended by ___ days (10 days if blank) after event ends, as specified."
+    notes: "Check form for exact sections selected."
+    computation_rule: "B"
+  
+  - form: "22SS Short Sale"
+    section: "¶2 Short sale contingency"
+    event: "Seller to obtain lender consent"
+    trigger: "After mutual acceptance"
+    default_days: 60
+    timeline_wording: "Seller has ___ days (60 days if blank) after mutual acceptance to obtain written Lender Consent."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22SS Short Sale"
+    section: "¶2 Non-consent notice"
+    event: "Seller notice that lender did not consent / conditions unacceptable"
+    trigger: "After Seller knows of non-consent / unacceptable conditions"
+    default_days: null
+    timeline_wording: "Seller must notify Buyer within 2 days."
+    notes: ""
+    computation_rule: "B"
+    fixed_days: 2
+  
+  - form: "22SS Short Sale"
+    section: "¶3 Additional offer notice"
+    event: "Seller notice of additional offers to creditor"
+    trigger: "After Seller submits other offer to creditor"
+    default_days: null
+    timeline_wording: "Seller must notify Buyer within 2 days of submitting another buyer's offer to creditor(s)."
+    notes: ""
+    computation_rule: "B"
+    fixed_days: 2
+  
+  - form: "22SS Short Sale"
+    section: "¶3 Buyer termination after additional offer"
+    event: "Buyer right to terminate after additional-offer notice"
+    trigger: "After Buyer receives additional-offer notice"
+    default_days: null
+    timeline_wording: "Buyer may terminate within 3 days after receiving notice."
+    notes: ""
+    computation_rule: "B"
+    fixed_days: 3
+  
+  - form: "22SS Short Sale"
+    section: "¶5 Time computation override"
+    event: "Short-sale-specific time start rule"
+    trigger: "Notice of Lender Consent (for most items)"
+    default_days: null
+    timeline_wording: "Except as provided, timelines in Agreement begin on date of Notice of Lender Consent rather than mutual acceptance, unless box checked to start at mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22SS Short Sale"
+    section: "¶6 Closing Date"
+    event: "Closing date tied to Lender Consent"
+    trigger: "After Notice of Lender Consent"
+    default_days: 30
+    timeline_wording: "Closing Date shall be ___ days (30 days if blank) after Notice of Lender Consent."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22SI Sewer Inspection"
+    section: "¶3 Contingency period"
+    event: "Buyer sewer-inspection disapproval"
+    trigger: "After mutual acceptance"
+    default_days: 10
+    timeline_wording: "Contingency waived unless Buyer gives notice of disapproval within ___ days (10 days if blank) after mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22S Septic (General)"
+    section: "¶3 Maintenance records"
+    event: "Seller to provide OSS maintenance records"
+    trigger: "After mutual acceptance"
+    default_days: 10
+    timeline_wording: "Seller must deliver maintenance records within ___ days (10 days if blank) after mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22S Septic (General)"
+    section: "¶5 Inspection report delivery"
+    event: "Seller to provide OSS inspection report"
+    trigger: "After mutual acceptance"
+    default_days: 10
+    timeline_wording: "Seller must deliver inspection report within ___ days (10 days if blank) after mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22S Septic (General)"
+    section: "¶6 Buyer disapproval"
+    event: "Buyer OSS inspection disapproval"
+    trigger: "After receipt of inspection report"
+    default_days: 5
+    timeline_wording: "Contingency waived unless Buyer disapproves within ___ days (5 days if blank) after receipt."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "22S-Mason Septic"
+    section: "¶3 Maintenance records"
+    event: "Seller delivers OSS maintenance records"
+    trigger: "After mutual acceptance"
+    default_days: 10
+    timeline_wording: "Seller must deliver OSS maintenance records within ___ days (10 days if blank) after mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22S-Mason Septic"
+    section: "¶5 Inspection report delivery"
+    event: "Seller provides inspection report"
+    trigger: "After mutual acceptance"
+    default_days: 10
+    timeline_wording: "Seller must provide inspection report within ___ days (10 days if blank) after mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22S-Mason Septic"
+    section: "¶5 Buyer right to attend"
+    event: "Notice of inspection date/time (if box checked)"
+    trigger: "Before OSS inspection"
+    default_days: null
+    timeline_wording: "If Buyer's right to attend is checked, Seller must give 3 days' notice of inspection date/time."
+    notes: ""
+    computation_rule: "D"
+    fixed_days: 3
+  
+  - form: "22S-Mason Septic"
+    section: "¶6 Buyer disapproval"
+    event: "Buyer disapproval of inspection report"
+    trigger: "After receipt of report"
+    default_days: 5
+    timeline_wording: "Contingency deemed waived unless Buyer disapproves within ___ days (5 days if blank) after receipt."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "22S-King Septic"
+    section: "¶3(b) O&M report disapproval"
+    event: "Buyer disapproval of Operation & Maintenance report"
+    trigger: "After receipt of O&M report"
+    default_days: 5
+    timeline_wording: "Contingency waived unless Buyer disapproves within ___ days (5 days if blank) after receipt."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "22S-King Septic"
+    section: "¶4 Inspection report delivery"
+    event: "Seller delivers inspection report"
+    trigger: "After mutual acceptance (if box checked)"
+    default_days: 15
+    timeline_wording: "If inspection/pumping contingency selected, Seller must deliver report within ___ days (15 days if blank) after mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22S-King Septic"
+    section: "¶4 Buyer disapproval of inspection report"
+    event: "Buyer disapproval of OSS inspection report"
+    trigger: "After receipt of inspection report"
+    default_days: 5
+    timeline_wording: "Contingency waived unless Buyer disapproves within ___ days (5 days if blank) after receipt."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "22S-King Septic"
+    section: "¶4 Buyer right to attend"
+    event: "Notice of inspection date/time (if box checked)"
+    trigger: "Before inspection"
+    default_days: null
+    timeline_wording: "If Buyer's right to attend is checked, Seller must give 3 days' notice of inspection date/time."
+    notes: ""
+    computation_rule: "D"
+    fixed_days: 3
+  
+  - form: "22S-Thurston Septic"
+    section: "¶3 Maintenance records"
+    event: "Seller delivers maintenance records"
+    trigger: "After mutual acceptance"
+    default_days: 10
+    timeline_wording: "Seller must deliver maintenance records within ___ days (10 days if blank) after mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22S-Thurston Septic"
+    section: "¶4(c) Inspection report delivery"
+    event: "Seller delivers inspection report"
+    trigger: "After mutual acceptance"
+    default_days: 20
+    timeline_wording: "Seller must provide inspection report within ___ days (20 days if blank) after mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22S-Thurston Septic"
+    section: "¶5 Buyer disapproval"
+    event: "Buyer disapproves inspection report"
+    trigger: "After receipt of report"
+    default_days: 3
+    timeline_wording: "Contingency waived unless Buyer disapproves within ___ days (3 days if blank) after receipt."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "22S-Skagit Septic"
+    section: "¶3 Maintenance records"
+    event: "Seller delivers maintenance records"
+    trigger: "After mutual acceptance"
+    default_days: 10
+    timeline_wording: "Seller must deliver maintenance records within ___ days (10 days if blank) after mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22S-Skagit Septic"
+    section: "¶5 Inspection report delivery"
+    event: "Seller delivers inspection report"
+    trigger: "After mutual acceptance"
+    default_days: 10
+    timeline_wording: "Seller must provide inspection report within ___ days (10 days if blank) after mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22S-Skagit Septic"
+    section: "¶6 Buyer disapproval"
+    event: "Buyer disapproves inspection report"
+    trigger: "After receipt of report"
+    default_days: 5
+    timeline_wording: "Contingency waived unless Buyer disapproves within ___ days (5 days if blank) after receipt."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "22UU Kitsap Septic"
+    section: "¶2 Maintenance records"
+    event: "Seller delivers maintenance records"
+    trigger: "After mutual acceptance"
+    default_days: 10
+    timeline_wording: "Seller must deliver maintenance records within ___ days (10 days if blank) after mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22UU Kitsap Septic"
+    section: "¶3(a) Application for evaluation"
+    event: "Seller submits septic evaluation application"
+    trigger: "Before Closing"
+    default_days: null
+    timeline_wording: "Seller must submit application at least 30 days prior to Closing Date."
+    notes: ""
+    computation_rule: "D"
+    fixed_days: 30
+  
+  - form: "22UU Kitsap Septic"
+    section: "¶3(b) Deliver evaluation report"
+    event: "Seller delivers evaluation report"
+    trigger: "After receiving report"
+    default_days: null
+    timeline_wording: "Seller must deliver evaluation report within 2 days of receipt."
+    notes: ""
+    computation_rule: "B"
+    fixed_days: 2
+  
+  - form: "22WW Pierce Septic"
+    section: "¶2 O&M application"
+    event: "Seller submits O&M evaluation/application"
+    trigger: "After mutual acceptance"
+    default_days: 10
+    timeline_wording: "Seller must submit O&M evaluation and Report application within ___ days (10 days if blank) after mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22WW Pierce Septic"
+    section: "¶3 Deliver report"
+    event: "Seller delivers report to Buyer"
+    trigger: "After receiving report"
+    default_days: 3
+    timeline_wording: "Seller must deliver report within ___ days (3 days if blank) of receipt."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "22WW Pierce Septic"
+    section: "¶3 Buyer disapproval"
+    event: "Buyer disapproves OSS report"
+    trigger: "After receipt of report"
+    default_days: 3
+    timeline_wording: "Contingency waived unless Buyer disapproves within ___ days (3 days if blank) after receipt."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "22WW Pierce Septic"
+    section: "¶4 Seller response to disapproval"
+    event: "Seller response to Buyer disapproval"
+    trigger: "After Buyer's notice"
+    default_days: 3
+    timeline_wording: "Seller must respond within ___ days (3 days if blank) after Buyer's disapproval."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "22WW Pierce Septic"
+    section: "¶5 Maintenance records"
+    event: "Seller delivers maintenance records"
+    trigger: "After mutual acceptance"
+    default_days: 10
+    timeline_wording: "Seller must deliver maintenance records within ___ days (10 days if blank) after mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22UUU Kitsap Water"
+    section: "¶4(a) Application"
+    event: "Seller submits water evaluation application"
+    trigger: "Before Closing"
+    default_days: null
+    timeline_wording: "Seller must submit water evaluation application at least 30 days prior to Closing."
+    notes: ""
+    computation_rule: "D"
+    fixed_days: 30
+  
+  - form: "22UUU Kitsap Water"
+    section: "¶4(a)/(b) Deliver Water System Evaluation Report"
+    event: "Seller delivers water evaluation report"
+    trigger: "After receiving report"
+    default_days: null
+    timeline_wording: "Seller must deliver report within 2 days of receipt."
+    notes: ""
+    computation_rule: "B"
+    fixed_days: 2
+  
+  - form: "22R Well"
+    section: "¶3 Seller delivers docs"
+    event: "Seller delivers well documents/maintenance records"
+    trigger: "After mutual acceptance"
+    default_days: 10
+    timeline_wording: "Seller must deliver well documents within ___ days (10 days if blank) after mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22R Well"
+    section: "¶3 Buyer review of docs"
+    event: "Buyer review of well documents"
+    trigger: "After receipt or due date (whichever earlier)"
+    default_days: 5
+    timeline_wording: "Buyer must disapprove within ___ days (5 days if blank) after receipt or due date, whichever earlier, or contingency satisfied."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "22R Well"
+    section: "¶4(a) Water quality"
+    event: "Buyer water quality contingency"
+    trigger: "After mutual acceptance"
+    default_days: 15
+    timeline_wording: "Contingency waived and Seller no repairs unless within ___ days (15 days if blank) Buyer disapproves or requests repairs relating to quality."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22R Well"
+    section: "¶4(b) Water quantity"
+    event: "Buyer water quantity contingency"
+    trigger: "After mutual acceptance"
+    default_days: 15
+    timeline_wording: "Contingency waived and Seller no repairs unless within ___ days (15 days if blank) Buyer disapproves or requests repairs relating to quantity."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22R Well"
+    section: "¶4(c)(i) Seller response"
+    event: "Seller response to well repair/modification request"
+    trigger: "After Buyer request"
+    default_days: 3
+    timeline_wording: "Seller has ___ days (3 days if blank) to respond to Buyer's repair/modification request."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "22R Well"
+    section: "¶4(c)(ii) Buyer reply"
+    event: "Buyer reply to Seller response / lack of response"
+    trigger: "After Seller response or expiration of Seller period"
+    default_days: 3
+    timeline_wording: "Buyer has ___ days (3 days if blank) from earlier of Seller response or end of Seller period to accept, agree on other remedies, or terminate."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "22VV HO Insurance"
+    section: "¶2 Application"
+    event: "Buyer applies for insurance"
+    trigger: "After mutual acceptance"
+    default_days: 5
+    timeline_wording: "Buyer must apply for HO insurance within ___ days (5 days if blank) after mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22VV HO Insurance"
+    section: "¶2 Contingency deemed waived"
+    event: "Buyer notice if cannot obtain insurance"
+    trigger: "After mutual acceptance"
+    default_days: 15
+    timeline_wording: "Contingency deemed waived unless Buyer gives notice within ___ days (15 days if blank) that insurance cannot be obtained on acceptable terms."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22RA Attorney Review"
+    section: "¶1 Buyer attorney review"
+    event: "Buyer attorney review contingency"
+    trigger: "After mutual acceptance"
+    default_days: 5
+    timeline_wording: "Waived unless Buyer gives notice of disapproval/termination within ___ days (5 days if blank) of mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22RA Attorney Review"
+    section: "¶2 Seller attorney review"
+    event: "Seller attorney review contingency"
+    trigger: "After mutual acceptance"
+    default_days: 5
+    timeline_wording: "Waived unless Seller gives notice of disapproval/termination within ___ days (5 days if blank) of mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22Q Buyer Pending Sale"
+    section: "¶4 Failure to close notice"
+    event: "Buyer notice that pending sale failed to close"
+    trigger: "After Buyer learns pending sale failed"
+    default_days: null
+    timeline_wording: "Buyer must notify Seller within 2 days of learning the pending sale failed."
+    notes: ""
+    computation_rule: "B"
+    fixed_days: 2
+  
+  - form: "22MH Manufactured Home"
+    section: "¶2 Title elimination notice"
+    event: "Seller notice of title elimination"
+    trigger: "Before Closing Date"
+    default_days: 5
+    timeline_wording: "If title elimination selected, Seller must give notice not less than ___ days (5 days if blank) before Closing."
+    notes: ""
+    computation_rule: "D"
+  
+  - form: "22MH Manufactured Home"
+    section: "¶3 L&I inspection"
+    event: "Buyer L&I compliance inspection period"
+    trigger: "After mutual acceptance"
+    default_days: 20
+    timeline_wording: "Buyer has ___ days (20 days if blank) from mutual acceptance to inspect manufactured home for L&I compliance and give notice of deficiencies."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "22MH Manufactured Home"
+    section: "¶3 Cure period"
+    event: "Seller cure period for L&I deficiencies"
+    trigger: "After Buyer's notice of deficiencies"
+    default_days: 15
+    timeline_wording: "Seller has ___ days (15 days if blank) to give notice that deficiencies have been remedied or Agreement terminates and EM refunded."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "22M/24A Note"
+    section: "¶7 Late charge"
+    event: "Trigger for late charge on installment"
+    trigger: "After due date of installment"
+    default_days: 15
+    timeline_wording: "Late charge applies if payment is more than ___ days (15 days if blank) late."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "22M/24A Note"
+    section: "¶9 Acceleration cure period"
+    event: "Maker cure period after default notice"
+    trigger: "After Holder's written notice of default"
+    default_days: 30
+    timeline_wording: "Holder may accelerate if default not cured within ___ days (30 days if blank) after written notice."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "22T Title"
+    section: "¶1 Buyer review"
+    event: "Buyer review of preliminary commitment"
+    trigger: "After receipt of prelim or mutual acceptance (per form)"
+    default_days: 5
+    timeline_wording: "Buyer must review and object within ___ days (5 days if blank)."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "22T Title"
+    section: "¶1 Seller response"
+    event: "Seller response to Buyer's title objections"
+    trigger: "After Buyer's objection notice"
+    default_days: 5
+    timeline_wording: "Seller must respond within ___ days (5 days if blank)."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "22T Title"
+    section: "¶1 Buyer termination after Seller fails/refuses"
+    event: "Buyer termination right after Seller doesn't agree to cure"
+    trigger: "After Seller response or failure to commit to cure"
+    default_days: null
+    timeline_wording: "Buyer has 3 days to terminate after Seller refuses/fails to agree to cure."
+    notes: ""
+    computation_rule: "B"
+    fixed_days: 3
+  
+  - form: "22TS Survey"
+    section: "¶1 Survey review"
+    event: "Buyer disapproval of survey"
+    trigger: "After mutual acceptance (or receipt of survey per form)"
+    default_days: 14
+    timeline_wording: "Survey contingency waived unless Buyer disapproves within ___ days (14 days if blank)."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "35 Inspection"
+    section: "¶3 Initial inspection period"
+    event: "Buyer inspection / initial response period"
+    trigger: "After mutual acceptance"
+    default_days: 10
+    timeline_wording: "Inspection contingency waived unless within ___ days (10 days if blank) Buyer approves, disapproves, requests repairs, or requests additional inspections."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "35 Inspection"
+    section: "¶5 Additional inspections"
+    event: "Buyer time for additional inspections"
+    trigger: "After Buyer notice of intent to obtain more inspections"
+    default_days: 5
+    timeline_wording: "Buyer has ___ days (5 days if blank) after giving notice to complete additional inspections; initial period extended accordingly."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "35 Inspection"
+    section: "¶6(a) Seller response"
+    event: "Seller response to repair request"
+    trigger: "After Buyer's repair/modification request"
+    default_days: 3
+    timeline_wording: "Seller has ___ days (3 days if blank) to respond (agree all, some, none, or counter)."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "35 Inspection"
+    section: "¶6(b) Buyer reply"
+    event: "Buyer reply to Seller response / lack of response"
+    trigger: "After Seller response or end of Seller response period"
+    default_days: 3
+    timeline_wording: "Buyer has ___ days (3 days if blank) to accept, agree on other remedies, or terminate."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "35 Inspection"
+    section: "¶7 Completion of repairs"
+    event: "Seller completion of agreed repairs"
+    trigger: "Before Closing Date"
+    default_days: 3
+    timeline_wording: "Repairs must be completed no fewer than ___ days (3 days if blank) before Closing Date."
+    notes: ""
+    computation_rule: "D"
+  
+  - form: "35R Inspection Response"
+    section: "General"
+    event: "Implements Form 35 responses"
+    trigger: "Per Form 35 deadlines"
+    default_days: null
+    timeline_wording: "Used to document inspection responses; timelines governed by Form 35."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "35N Neighborhood Review"
+    section: "Neighborhood review paragraph"
+    event: "Buyer disapproval based on neighborhood review"
+    trigger: "After mutual acceptance"
+    default_days: 3
+    timeline_wording: "Neighborhood review contingency deemed satisfied unless Buyer disapproves within ___ days (3 days if blank) of mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "35F Feasibility"
+    section: "¶1 Feasibility period"
+    event: "Buyer feasibility contingency period"
+    trigger: "After mutual acceptance"
+    default_days: 20
+    timeline_wording: "Buyer must determine suitability and give disapproval by Feasibility Expiration ___ days (20 days if blank) after mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "35F Feasibility"
+    section: "¶4 (if box checked) Notice of suitability"
+    event: "Optional: Buyer must give notice of suitability"
+    trigger: "On/before Feasibility Expiration"
+    default_days: null
+    timeline_wording: "If box checked, Agreement terminates and EM refunded unless Buyer gives notice property is suitable on/before Feasibility Expiration."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "23 Manufactured PSA"
+    section: "Specific Term 7 / EM"
+    event: "Deliver Earnest Money"
+    trigger: "After mutual acceptance"
+    default_days: 2
+    timeline_wording: "EM Delivery Date = 2 days after mutual acceptance if blank."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "23 Manufactured PSA"
+    section: "ST 12 Rules/Regs"
+    event: "Buyer review of park rules/regulations"
+    trigger: "After receipt of rules/regs"
+    default_days: null
+    timeline_wording: "If contingency selected, Buyer must disapprove within stated days; no printed default."
+    notes: ""
+    computation_rule: "B"
+  
+  - form: "23 Manufactured PSA"
+    section: "ST 13 Lease review"
+    event: "Lease/Rental Agreement contingency"
+    trigger: "After mutual acceptance"
+    default_days: null
+    timeline_wording: "Contingent on Buyer disapproving lease within stated days after mutual acceptance (no printed default)."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "23 Manufactured PSA"
+    section: "ST 14 Park approval"
+    event: "Approval of Buyer by park"
+    trigger: "After mutual acceptance"
+    default_days: null
+    timeline_wording: "Agreement contingent on park approving Buyer within stated days after mutual acceptance (no printed default)."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "23 Manufactured PSA"
+    section: "ST 15 Info Verification"
+    event: "Information Verification Period"
+    trigger: "After mutual acceptance"
+    default_days: 10
+    timeline_wording: "Seller shall deliver to Buyer all documents related to such programs within _____ (10 days if not filled in) after mutual acceptance."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "23 Manufactured PSA"
+    section: "Walk-through right"
+    event: "Buyer pre-closing walk-through"
+    trigger: "Before Closing"
+    default_days: 5
+    timeline_wording: "Buyer has right to walk-through within 5 days of Closing to verify condition."
+    notes: ""
+    computation_rule: "D"
+    fixed_days: 5
+  
+  - form: "23 Manufactured PSA"
+    section: "Computation of Time"
+    event: "Global day-count rule"
+    trigger: "Varies by clause"
+    default_days: null
+    timeline_wording: "Days start day after triggering event; ≤5 days exclude weekends/holidays; >5 calendar days with weekend/holiday extension; expires 9:00 p.m."
+    notes: ""
+    computation_rule: "A"
+  
+  - form: "23 Manufactured PSA"
+    section: "Offer expiration default"
+    event: "Default offer/counteroffer expiration"
+    trigger: "After offer/counteroffer delivered"
+    default_days: 2
+    timeline_wording: "If no expiration date stated, offer/counteroffer expires 2 days after delivery."
+    notes: ""
+    computation_rule: "B"
+    fixed_days: 2
+  
+  - form: "23 Manufactured PSA"
+    section: "Lead-based paint rescission"
+    event: "Buyer rescission right if LBP disclosure received post-acceptance"
+    trigger: "After Buyer receives 22J after mutual acceptance"
+    default_days: 3
+    timeline_wording: "Buyer may rescind any time up to 3 days after receiving lead-based paint disclosure."
+    notes: ""
+    computation_rule: "B"
+    fixed_days: 3
+

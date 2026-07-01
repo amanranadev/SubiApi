@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+  </head>
+  <body>
+    <%= simple_format(h(@body)) %>
+    <hr>
+    <p><small>Sent via Subi by <%= @from_user.email %></small></p>
+  </body>
+</html>
+
+
+

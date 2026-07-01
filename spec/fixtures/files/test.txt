@@ -1,0 +1,2 @@
+This is a test file for RSpec tests.
+It contains some sample text that will be used to test file uploads.

@@ -1,0 +1,22 @@
+Congrats on taking the next step with <%= @address %>!
+
+I wanted to reach out with a quick summary of what's ahead.
+
+KEY DETAILS
+Property | <%= @address %>
+<% if @closing_date.present? %>Closing Date | <%= @closing_date %>
+<% end %>
+IMPORTANT DATES
+<% if @closing_date.present? %>Closing - <%= @closing_date %>
+<% end %><% if @earnest_money_due_date.present? %>Earnest Money Due - <%= @earnest_money_due_date %>
+<% end %><% if @inspection_due_date.present? %>Inspection Due - <%= @inspection_due_date %>
+<% end %>
+NEXT STEPS
+
+If you have any questions along the way, don't hesitate to reach out. I'm here to help make this process as smooth as possible.
+
+Best,
+<%= @agent_name %>
+
+---
+Sent via Subi by <%= @user.email %>

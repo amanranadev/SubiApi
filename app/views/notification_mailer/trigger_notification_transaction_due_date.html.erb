@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaction Due Date Reminder</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+    .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+    .header { background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+    .content { background-color: #ffffff; padding: 20px; border-radius: 8px; border: 1px solid #e9ecef; }
+    .button { display: inline-block; padding: 12px 24px; background-color: #007bff; color: white; text-decoration: none; border-radius: 4px; margin: 10px 0; }
+    .footer { margin-top: 20px; padding-top: 20px; border-top: 1px solid #e9ecef; font-size: 12px; color: #6c757d; }
+    .alert { background-color: #fff3cd; border: 1px solid #ffeaa7; padding: 15px; border-radius: 4px; margin: 15px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>Transaction Due Date Reminder</h2>
+      <p>Hello <%= @user.name || @user.email %>,</p>
+    </div>
+
+    <div class="content">
+      <div class="alert">
+        <strong>⚠️ Important:</strong> You have transactions with upcoming due dates in the next <%= @notification_data[:conditions]["days_ahead"] || 7 %> days.
+      </div>
+
+      <p>This is a reminder from <strong><%= @team.name %></strong> that you have transactions requiring attention.</p>
+
+      <h3>What you need to do:</h3>
+      <ul>
+        <li>Review your pending transactions</li>
+        <li>Complete any outstanding tasks</li>
+        <li>Update transaction status if needed</li>
+      </ul>
+
+      <p>
+        <a href="<%= ENV['FRONTEND_URL'] %>/transactions" class="button">View Transactions</a>
+      </p>
+
+      <p>If you have any questions, please contact your team administrator.</p>
+    </div>
+
+    <div class="footer">
+      <p>This notification was sent by Subi on behalf of <%= @team.name %>.</p>
+      <p>You can manage your notification preferences in your account settings.</p>
+    </div>
+  </div>
+</body>
+</html>

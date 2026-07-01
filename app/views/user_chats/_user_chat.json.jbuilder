@@ -1,0 +1,9 @@
+json.id user_chat.id
+json.title user_chat.title
+json.status user_chat.status
+json.messages user_chat.messages
+json.message_count user_chat.message_count
+json.created_at user_chat.created_at
+json.updated_at user_chat.updated_at
+json.user_id user_chat.user_id
+json.context_transaction_id user_chat.context_transaction_id

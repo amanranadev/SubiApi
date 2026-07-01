@@ -1,0 +1,66 @@
+#!/bin/bash
+
+# Development startup script for SUBI with AnyCable
+echo "🚀 Starting SUBI Development Environment with AnyCable..."
+
+# Load environment variables
+if [ -f .env ]; then
+    export $(cat .env | grep -v '^#' | xargs)
+    echo "📋 Loaded environment variables from .env"
+fi
+
+# Check required environment variables
+if [ -z "$JWT_SECRET" ]; then
+    echo "❌ JWT_SECRET is not set. Please add it to your .env file"
+    exit 1
+fi
+
+echo "✅ JWT_SECRET is configured"
+
+# Function to cleanup background processes
+cleanup() {
+    echo "🛑 Shutting down services..."
+    jobs -p | xargs -r kill
+    exit
+}
+
+# Trap cleanup function on script exit
+trap cleanup SIGINT SIGTERM EXIT
+
+# Start Redis if not running
+if ! redis-cli ping > /dev/null 2>&1; then
+    echo "📡 Starting Redis..."
+    redis-server --daemonize yes --dir /tmp
+    sleep 2
+fi
+
+# Start Sidekiq for background jobs
+echo "⚙️  Starting Sidekiq..."
+bundle exec sidekiq &
+SIDEKIQ_PID=$!
+
+# Start Rails server with AnyCable RPC
+echo "🚂 Starting Rails server with AnyCable RPC..."
+bundle exec anycable &
+ANYCABLE_PID=$!
+
+# Wait for Rails to start
+sleep 5
+
+# Start AnyCable-Go WebSocket server
+echo "🔌 Starting AnyCable-Go WebSocket server..."
+# Export for AnyCable-Go to pick up
+export ANYCABLE_JWT_SECRET=$JWT_SECRET
+anycable-go &
+WEBSOCKET_PID=$!
+
+echo "✅ All services started!"
+echo "   📊 Rails API: http://localhost:3000"
+echo "   🔌 WebSocket: ws://localhost:8080/cable"
+echo "   📡 Redis: localhost:6379"
+echo "   ⚙️  Sidekiq: Background jobs running"
+echo ""
+echo "Press Ctrl+C to stop all services"
+
+# Wait for all background processes
+wait

@@ -1,0 +1,18 @@
+Hi <%= @user.name || @user.email.split('@').first %>,
+
+File Processing Started
+
+We've started processing your file. Our AI is analyzing the document and extracting all relevant information. We'll notify you as soon as processing is complete.
+
+Document Information:
+- Filename: <%= @filename %>
+- Status: PROCESSING
+
+Processing typically takes a few minutes. You'll receive another notification when the analysis is complete and your document is ready to review.
+
+If you have any questions or need assistance, please contact our support team at hello@oksubi.com.
+
+---
+This is an automated message from SUBI. Please do not reply to this email.
+&copy; <%= Date.current.year %> SUBI. All rights reserved.
+

@@ -1,0 +1,17 @@
+#!/bin/bash
+set -e
+
+echo "=== Database Migration Service ==="
+echo "This service only runs database migrations and exits"
+
+# Install gems if they're missing
+if ! bundle check; then
+  echo "Installing gems..."
+  bundle install
+fi
+
+# Run database migrations
+echo "Running database migrations..."
+bundle exec rails db:migrate
+
+echo "Database migrations completed successfully!"

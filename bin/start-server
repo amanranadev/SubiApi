@@ -1,0 +1,11 @@
+#!/bin/bash
+set -e
+
+# Set default values
+PORT=${PORT:-80}
+RACK_ENV=${RACK_ENV:-production}
+
+echo "Starting Puma server on port $PORT in $RACK_ENV environment..."
+
+# Start Puma with the specified configuration
+exec bundle exec puma -t 5:5 -p "$PORT" -e "$RACK_ENV"

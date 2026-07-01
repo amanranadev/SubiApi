@@ -1,0 +1,11 @@
+Contingency,Form Reference,Timeframe (Days),Start Trigger,Calculated Deadline,Notes
+Earnest Money Deposit,Form 21 § Earnest Money,3 days,Mutual Acceptance,4/30/2025,Buyer to deliver EMD to escrow
+Financing Contingency,Form 22A 1,5days,Mutual Acceptance,5/2/2025,Buyer Loan approval
+Notice to Perform- Parent,Form 22A 2. A,21 Days,Mutual Acceptance,5/19/2025,
+Evidence of Contingent Funds,Form 22EF,10 Days,From Closing,5/23/2025,
+Title Review,Form 22T,5 days,Receipt of Preliminary Title,,Buyer review of title commitment
+Inspection Period,Form 35,10 days,Mutual Acceptance,5/6/2025,Includes inspection & repair request
+Inspection Response- Child,Form 35R,3 days,Receipt of Inspection Response,,Buyer response window
+Homeowners Insurance,Form 22vv,5 days,Mutual Acceptance,5/2/2025,Buyer to make application
+Insurance Approval,Form 22VV,15 days,Mutual Acceptance,5/12/2025,Homeowner insurance contingency Waived
+Closing Date,Form 21,N/A,Per Contract,6/3/2025,Scheduled closing

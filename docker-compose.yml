@@ -1,0 +1,105 @@
+services:
+  db-migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    environment:
+      - RAILS_ENV=development
+      - DATABASE_URL=postgresql://postgres:password@db:5432/subi_development
+      - REDIS_URL=redis://redis:6379/1
+      - JWT_SECRET=${JWT_SECRET:-token_here}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - .:/rails
+    command: /rails/bin/migrate-only
+    restart: "no"
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "4000:4000"
+    environment:
+      - RAILS_ENV=development
+      - DATABASE_URL=postgresql://postgres:password@db:5432/subi_development
+      - REDIS_URL=redis://redis:6379/1
+      - JWT_SECRET=${JWT_SECRET:-token_here}
+      - ANYCABLE_RPC_HOST=0.0.0.0
+      - ANYCABLE_RPC_PORT=50051
+      - SKIP_DB_MIGRATE=true
+    depends_on:
+      - db-migrate
+      - redis
+    volumes:
+      - .:/rails
+    command: sh -c "bundle exec anycable & bundle exec rails server -b 0.0.0.0 -p 4000"
+
+  anycable:
+    image: anycable/anycable-go:latest
+    ports:
+      - "8080:8080"
+    environment:
+      - ANYCABLE_HOST=0.0.0.0
+      - ANYCABLE_PORT=8080
+      - ANYCABLE_REDIS_URL=redis://redis:6379/1
+      - ANYCABLE_RPC_HOST=web
+      - ANYCABLE_RPC_PORT=50051
+      - ANYCABLE_JWT_SECRET=${JWT_SECRET:-token_here}
+    depends_on:
+      - redis
+      - web
+      - db-migrate
+    command: anycable-go --host=0.0.0.0 --port=8080 --redis-url=redis://redis:6379/1 --rpc-host=web:50051
+
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=subi_development
+      - POSTGRES_USER=postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d subi_development"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  sidekiq:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    environment:
+      - RAILS_ENV=development
+      - DATABASE_URL=postgresql://postgres:password@db:5432/subi_development
+      - REDIS_URL=redis://redis:6379/1
+      - JWT_SECRET=${JWT_SECRET:-token_here}
+      - OPENAI_TIMEOUT=600
+      - OPENAI_MAX_RETRIES=3
+      - OPENAI_RETRY_INTERVAL=2
+      - OPENAI_RETRY_BACKOFF=2
+      - OPENAI_RETRY_RANDOMNESS=0.5
+      - SIDEKIQ_TIMEOUT=1800
+      - SKIP_DB_MIGRATE=true
+    depends_on:
+      - db-migrate
+      - redis
+    volumes:
+      - .:/rails
+    command: bundle exec sidekiq -C config/sidekiq.yml
+
+volumes:
+  postgres_data:
+  redis_data:

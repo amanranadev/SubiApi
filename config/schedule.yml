@@ -1,0 +1,37 @@
+# Sidekiq-cron schedule configuration
+# For more information see https://github.com/ondrejbartas/sidekiq-cron
+
+update_transaction_task_status:
+  cron: "0 1 * * *"  # Daily at 1:00 AM
+  class: "UpdateTransactionTaskStatusJob"
+  description: "Update transaction task status based on due dates"
+  queue: default
+  active_job: true  # Use ActiveJob interface
+
+notification_triggers:
+  cron: "0 9 * * *"  # Daily at 9:00 AM
+  class: "NotificationTriggerJob"
+  description: "Process notification triggers and send emails to users"
+  queue: notifications
+  active_job: true
+
+notification_triggers_evening:
+  cron: "0 18 * * *"  # Daily at 6:00 PM
+  class: "NotificationTriggerJob"
+  description: "Process notification triggers and send emails to users (evening)"
+  queue: notifications
+  active_job: true
+
+past_due_task_notifications:
+  cron: "0 8 * * *"  # Daily at 8:00 AM
+  class: "PastDueTaskNotificationJob"
+  description: "Check for past due tasks and send notification emails"
+  queue: notifications
+  active_job: true
+
+voice_connection_cleanup:
+  cron: "*/5 * * * *"  # Every 5 minutes
+  class: "VoiceConnectionCleanupJob"
+  description: "Clean up stale voice websocket connections to prevent memory leaks"
+  queue: default
+  active_job: true

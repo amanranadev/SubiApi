@@ -1,0 +1,43 @@
+Hi <%= @user.name || @user.email.split('@').first %>,
+
+<% if @task_count == 1 %>
+⚠️ TASK OVERDUE - <%= @days_overdue %> day<%= 's' if @days_overdue != 1 %> overdue
+
+You have a task that is past its due date and requires your attention.
+
+TASK DETAILS:
+Task Name: <%= @task.name %>
+Transaction: <%= @transaction.address %>
+Due Date: <%= @task.due_date.strftime("%B %d, %Y") %>
+<% if @task.description.present? %>Description: <%= @task.description %><% end %>
+Status: PAST DUE
+
+TAKE ACTION:
+Mark as Complete: <%= "#{ENV['FRONTEND_URL']}/transactions/#{@transaction.id}/tasks/#{@task.id}/complete" %>
+View Transaction: <%= "#{ENV['FRONTEND_URL']}/transactions/#{@transaction.id}" %>
+<% else %>
+⚠️ YOU HAVE <%= @task_count %> PAST DUE TASKS
+
+You have <%= @task_count %> task<%= 's' if @task_count > 1 %> that <%= @task_count == 1 ? 'is' : 'are' %> past <%= @task_count == 1 ? 'its' : 'their' %> due date<%= 's' if @task_count > 1 %> and require<%= 's' if @task_count == 1 %> your attention.
+
+Average days overdue: <%= @avg_days_overdue %> day<%= 's' if @avg_days_overdue != 1 %>
+
+PAST DUE TASKS:
+<% @tasks.each_with_index do |task, index| %>
+<%= index + 1 %>. <%= task.name %>
+   Transaction: <%= task.parent_transaction.address %>
+   Due Date: <%= task.due_date.strftime("%B %d, %Y") %>
+   Days Overdue: <%= (Date.current - task.due_date.to_date).to_i %> day<%= 's' if (Date.current - task.due_date.to_date).to_i != 1 %>
+   View: <%= "#{ENV['FRONTEND_URL']}/transactions/#{task.parent_transaction.id}/tasks/#{task.id}" %>
+
+<% end %>
+VIEW ALL TASKS: <%= "#{ENV['FRONTEND_URL']}/dashboard" %>
+<% end %>
+
+Please review these task<%= 's' if @task_count > 1 %> and take the necessary action. If you need to update the due date<%= 's' if @task_count > 1 %> or mark the task<%= 's' if @task_count > 1 %> as complete, you can do so from your SUBI dashboard.
+
+If you have any questions or need assistance, please don't hesitate to contact our support team at hello@oksubi.com.
+
+---
+This is an automated message from SUBI. Please do not reply to this email.
+© <%= Date.current.year %> SUBI. All rights reserved.

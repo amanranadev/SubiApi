@@ -1,0 +1,15 @@
+:verbose: false
+:concurrency: <%= ENV.fetch('SIDEKIQ_MAX_THREADS', 5) %>
+
+# Set timeout for AI document analysis - needs to be long enough for complex document processing
+:timeout: <%= ENV.fetch('SIDEKIQ_TIMEOUT', 1800) %>
+
+:queues:
+  - critical
+  - default
+  - notifications
+  - active_storage_analysis
+  - active_storage_purge
+  - <%= `hostname`.strip %>
+  - mailers
+  - low

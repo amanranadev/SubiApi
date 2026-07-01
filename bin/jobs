@@ -1,0 +1,7 @@
+#!/usr/bin/env ruby
+
+require_relative "../config/environment"
+require "sidekiq/cli"
+
+Sidekiq::CLI.instance.parse
+Sidekiq::CLI.instance.run
